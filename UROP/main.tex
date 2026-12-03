@@ -1,0 +1,32 @@
+%!tex root: ./main.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{akshaynotes}
+
+\usepackage{subfiles}
+
+% Book's title and subtitle
+\title{\Huge \textbf{Bundles and Spin}   \\ \huge Supervisor: Dr Marie-Amelie Lawn }
+
+% Author
+\author{
+    \textsc{Akshay Popat}
+}
+
+\begin{document}
+
+    \maketitle
+    
+    \tableofcontents
+
+    Manifolds, maps and bundles are smooth unless stated otherwise.
+
+    \subfile{bundles}
+
+    \subfile{characteristic_classes}
+
+    \subfile{spin_structures}
+
+    \nocite{*}
+    \printbibliography
+
+\end{document}

@@ -1,0 +1,695 @@
+%!tex root: ./main.tex
+\documentclass[./main.tex]{subfiles}
+\begin{document}
+  \section{Fibre bundles}
+
+    \begin{definition}
+        Let \(E\), \(M\) and \(F\) be manifolds, and let \(\pi: E \to M\) be a surjective map. Then \(E\) is a \emph{(smooth) fibre bundle} over \(M\) with model fibre \(F\) if for all \(p \in M\) there exists an open neighbourhood \(p \in U \subseteq M\) and a diffeomorphism \(\varphi: E_{U} \to U \times F\) such that \(\pi = \pi_U \circ \varphi\).
+
+        \((U,\varphi)\) is called a \emph{local trivialisation} at \(p\). The map \(\pi\) is called the \emph{projection}. Write \(E_A=\pi^{-1}(A)\) for \(A\subseteq M\), and \(E_p=\pi^{-1}(\{p\})\) for \(p\in M\).
+    \end{definition}
+
+For an open set \(U\subseteq M\), the restriction of the bundle to \(U\) is \(E_U\to U\); we also write it as \(E|_U\).
+
+    \begin{proposition}
+        If \(\pi: E \to M\) is a fibre bundle, then the map \(\pi\) is a submersion.
+    \end{proposition}
+    \begin{proof}
+        At each point \(p \in M\) there is a local trivialisation \((U, \varphi)\). We have \(\pi = \pi_U \circ \varphi\). Since \(\varphi\) is a diffeomorphism and \(\pi_U\) is a submersion, this implies that \(\pi\) is a submersion.
+    \end{proof}
+
+    \begin{theorem}[Constant rank level set]
+      If \(F: M \to N\) is a constant rank \(r\) map between manifolds, then, for all \(c \in N\), the level set \(F^{-1}(c)\) is a properly embedded submanifold of codimension \(r\) in \(M\). \qed
+    \end{theorem}
+
+    \begin{corollary}
+      If \(F: M \to N\) is a submersion, then, for all \(c \in N\), the level set \(F^{-1}(c)\) is a properly embedded submanifold of codimension \(\operatorname{dim}N\) in \(M\).
+    \end{corollary}
+    \begin{proof}
+      A submersion \(F: M \to N\) has constant rank equal to the dimension of \(N\).
+    \end{proof}
+
+    So if we have a fibre bundle \(\pi: E \to M\), then the \emph{fibres} \(E_{p}\) are closed submanifolds of \(E\), because \(\pi\) is a submersion.
+
+    \begin{example}
+        Let \(M\) be a connected manifold and \(p: E \to M\) a covering map. Then \(p: E \to M\) is a fibre bundle with discrete fibre.
+    \end{example}
+
+    \begin{example}
+        Let \(M\) be a manifold and let \(F: M \to M\) be a diffeomorphism. Let \(S^1 = [0,1]/\{0,1\}\). The \emph{mapping torus} of \(F\) is defined \(E_F = M \times [0,1] / (p,0) \sim (F(p),1)\) for all \(p \in M\). This can be seen to be a manifold. Let \(\pi: E_F \to S^1\) be the map \([(p,s)] \mapsto e^{2\pi i s}\). Then \(\pi: E_F \to S^1\) is a fibre bundle: Let \(U_1 = S^1 \setminus \{[0]\}\) and \(U_2 = S^1 \setminus \{[1/2]\}\). Then local trivialisations are given by
+        \begin{align*}
+            \psi_1: E_{U_1} &\to U_1 \times M &&& \psi_2: E_{U_2} &\to U_2 \times M \\
+            [(p,s)] &\mapsto ([s], p) &&& [(p,s)] &\mapsto \begin{cases}
+                ([s], F(p)) & s < 1/2 \\
+                ([s], p) & s > 1/2
+            \end{cases}
+        \end{align*}
+    \end{example}
+
+    \begin{example}
+      Define \(F:S^1\to S^1\) by \(F(z)=\bar z\). Its mapping torus is the Klein bottle.
+    \end{example}
+
+    All vector bundles are fibre bundles. We first recall some constructions for vector bundles.
+
+    A vector bundle of rank one is called a \emph{line bundle}. (Unless stated otherwise, vector bundles have real fibres.)
+
+    \begin{definition}
+        A (global) \emph{section} of a fibre bundle \(\pi: E \to M\) is a smooth map \(\sigma: M \to E\) such that \(\pi \circ \sigma = \operatorname{id}_M\). A \emph{local section} over an open set \(U \subseteq M\) is a smooth map \(\sigma: U \to E\) such that \(\pi \circ \sigma = \operatorname{id}_U\).
+    \end{definition}
+
+    Every vector bundle has a zero section, given by the zero vector in each fibre. For a rank \(n\) vector bundle, a \emph{local frame} over \(U\) is a collection of local sections \(\sigma_1,\ldots,\sigma_n\) whose values form a basis of every fibre over \(U\).
+
+    \begin{proposition}
+        A rank \(n\) vector bundle \(E \to M\) is trivial over an open set \(U\) if and only if it has a local frame over \(U\).
+    \end{proposition}
+    \begin{proof}
+      A local trivialisation gives local sections by taking the inverses of the standard basis vectors of \(\mathbb{R}^n\). Conversely, given a local frame \(\{\sigma_1, \dots, \sigma_n\}\), the map \((p,(v_1, \dots, v_n)) \mapsto v_1 \sigma_1(p) + \cdots v_n \sigma_n(p)\) is a fibrewise linear isomorphism from \(U \times \mathbb{R}^n\) to \(E|_U\).  At each point there is a local trivialisation, within which this map has a matrix whose entries vary smoothly and is invertible. Therefore the map is a trivialisation over \(U\).
+    \end{proof}
+
+    \begin{definition}
+      Let \(E \to M\) be a rank \(n\) vector bundle, and let \(\{(U_\alpha,\varphi_\alpha)\}\) be local trivialisations covering \(M\). The \emph{transition functions} associated to the cover are the smooth maps \(g_{\beta\alpha}: U_\alpha \cap U_\beta \to GL_n(\mathbb{R})\) determined by
+        \[
+            (\varphi_\beta \circ \varphi_\alpha^{-1})(p,v)
+            = (p,g_{\beta\alpha}(p)v).
+        \]
+    \end{definition}
+
+    The maps on the fibres are linear, so each \(g_{\beta\alpha}(p)\) is an invertible matrix. Composing changes of trivialisation gives \(g_{\gamma\alpha} = g_{\gamma\beta}g_{\beta\alpha}\) on triple overlaps. Also, \(g_{\alpha\alpha} = 1\) and \(g_{\alpha\beta} = g_{\beta\alpha}^{-1}\).
+
+    Conversely, smooth matrix-valued functions satisfying these identities determine a vector bundle. Glue the products \(U_\alpha \times \mathbb{R}^n\) by identifying \((p,v)\) in the \(\alpha\)-chart with \((p,g_{\beta\alpha}(p)v)\) in the \(\beta\)-chart. The cocycle identity makes these identifications consistent, and the resulting local trivialisations give the vector bundle structure. This is the vector bundle chart construction in \cite{alma991000193405401591} §10.
+
+    \begin{definition}
+        An \emph{inner product} on a vector bundle \(E \to M\) is a smoothly varying inner product on each fibre. Smooth variation means that the inner products of any two local sections are smooth functions on their common domain.
+    \end{definition}
+
+    \begin{proposition}
+        Every vector bundle over a manifold admits an inner product.
+    \end{proposition}
+    \begin{proof}
+        Pull back the standard inner product using local trivialisations and combine these local inner products using a smooth partition of unity subordinate to the trivialising cover. The sum is locally finite and smooth. This is the construction in \cite{hatcher17} 1.2.
+    \end{proof}
+
+    Given an inner product, Gram-Schmidt applied to a local frame gives an orthonormal local frame. Its formula uses smooth operations and divides only by positive lengths. In particular, a nowhere vanishing local section of a line bundle can be replaced by a unit section.
+
+    \begin{example}\label{ex:sphere-bundle}
+    Let \(\pi: E\to M\) be a vector bundle of rank \(n\geq1\), with an inner product. Its \emph{sphere bundle} is
+    \[
+        S(E)=\{x\in E\mid\langle x,x\rangle_{\pi(x)}=1\},
+    \]
+    with projection \(\pi|_{S(E)}:S(E)\to M\). For a line bundle its fibre is \(S^0=\{1,-1\}\), so it is a double cover.
+\end{example}
+
+    \begin{example}
+        Let \(E \to M\) have an inner product and let \(F \to M\) be a vector subbundle. The \emph{orthogonal complement} \(F^\perp \to M\) has fibre consisting of the vectors in \(E_p\) orthogonal to \(F_p\). To obtain a local frame for it, extend a local frame for \(F \to M\) to one for \(E \to M\) near a given point. This can be done by adding local sections whose values complete the basis at that point, and then shrinking the neighbourhood so that the sections remain independent. Apply Gram-Schmidt to the extended frame in that order. The first vectors still span \(F_p\), so the remaining vectors give a smooth local frame for \(F^\perp \to M\).
+
+        The map \((v,w) \mapsto v+w\) is a smooth fibrewise linear isomorphism from \(F \oplus F^\perp\) to \(E\). Its inverse is smooth, as is seen in the local frames just constructed. For instance, the tautological line bundle over \(\mathbb{RP}^n\) is a subbundle of \(\mathbb{RP}^n \times \mathbb{R}^{n+1} \to \mathbb{RP}^n\). With the standard inner product, its complement has fibre \(\ell^\perp\) over the line \(\ell\).
+    \end{example}
+
+    \begin{example}
+      Fix positive integers \(n\) and \(N\), such that \(N \ge n\). The \emph{Grassmannian} \(Gr_n(\mathbb{R}^N)\) is the space of \(n\)-dimensional linear subspaces of \(\mathbb{R}^N\). There is an ascending sequence \(\mathbb{R} \subseteq \mathbb{R}^2 \subseteq \cdots\), whose limit we call \(\mathbb{R}^\infty\). These inclusions induce inclusions \(Gr_n(\mathbb{R}^n) \subseteq Gr_n(\mathbb{R}^{n+1}) \subseteq \cdots\). The limit of this sequence is the \emph{infinite Grassmannian} \(Gr_n(\mathbb{R}^\infty)\). In other words, \(Gr_n(\mathbb{R}^\infty) = \bigcup_N Gr_n(\mathbb{R}^N)\) with the weak topology. The infinite Grassmannian admits a vector bundle \(\gamma_n \to Gr_n(\mathbb{R}^\infty)\), where
+      \[
+        \gamma_n = \left\{ (W, v) \in Gr_n\left(\mathbb{R}^\infty\right) \times \mathbb{R}^\infty \; \middle| \; v \in W \right\}
+      \]
+      and the projection is \((W, v) \mapsto W\). This is called the \emph{tautological vector bundle}.
+    \end{example}
+
+    \begin{definition}
+        Let \(\pi_1: E_1 \to M_1\) and \(\pi_2: E_2 \to M_2\) be fibre bundles. A \emph{homomorphism} of fibre bundles is a pair of maps \((\Phi, \phi)\) fitting into the commutative diagram
+        \[
+            \begin{tikzcd}
+                E_1 \arrow[d,"\pi_1"] \arrow[rr,"\Phi"] && E_2 \arrow[d,"\pi_2"] \\
+                M_1 \arrow[rr,"\phi"] && M_2
+            \end{tikzcd}
+        \]
+    \end{definition}
+
+    In the special case that \(M_1 = M_2\), it is often useful to consider homomorphisms to specifically be maps where \(\phi\) is the identity. This leads to the following notion of homomorphisms over a fixed base space.
+
+    \begin{definition}
+        Let \(M\) be a manifold and let \(\pi_1: E_1 \to M\) and \(\pi_2: E_2 \to M\) be fibre bundles over \(M\). A \emph{homomorphism over \(M\)} is a map \(\Phi: E_1 \to E_2\) such that the following diagram commutes
+        \[
+            \begin{tikzcd}
+                E_1 \arrow[rr,"\Phi"] \arrow[rd,"\pi_1"'] && E_2 \arrow[ld,"\pi_2"] \\
+                {} & M & {}
+            \end{tikzcd}
+        \]
+    \end{definition}
+
+    A composition of homomorphisms is again a homomorphism, and there is an identity homomorphism from any fibre bundle to itself. We therefore have notions such as \emph{isomorphism}, which is a homomorphism with an inverse that is also a homomorphism.
+
+    Fibre bundles are fibrations so results which hold for fibrations, such as the long exact sequence of homotopy groups, are applicable to fibre bundles.
+
+    \begin{definition}
+        Let \(E \to M\) and \(F \to M\) be vector bundles. Their \emph{homomorphism bundle} \(\operatorname{Hom}(E,F) \to M\) has fibre \(\operatorname{Hom}(E_p,F_p)\) over \(p\).
+    \end{definition}
+
+    To see why this is a vector bundle, choose an open cover on which both bundles are trivialised. Write \(g_{\beta\alpha}\) for the transition functions of \(E \to M\) and \(h_{\beta\alpha}\) for those of \(F \to M\). Let \(A: E_p \to F_p\) be a linear map and let \(A_\alpha\) and \(A_\beta\) be its matrices in the two trivialisations. A vector with coordinates \(v\) in the \(\alpha\) trivialisation has coordinates \(g_{\beta\alpha}(p)v\) in the \(\beta\) trivialisation. Its image under \(A\) has \(\beta\) coordinates \(h_{\beta\alpha}(p) A_\alpha v\). Thus \(A_\beta g_{\beta\alpha}(p)v = h_{\beta\alpha}(p) A_\alpha v\) for every \(v\), giving
+    \[
+        A_\beta = h_{\beta\alpha}(p) A_\alpha g_{\beta\alpha}(p)^{-1}.
+    \]
+    This change of coordinates is smooth and linear in the matrix, and satisfies the cocycle condition because the two bundles' transition functions do. The local matrix spaces therefore give trivialisations of \(\operatorname{Hom}(E,F) \to M\).
+
+    \begin{proposition}
+        The smooth sections of \(\operatorname{Hom}(E,F) \to M\) are in bijection with vector bundle homomorphisms from \(E \to M\) to \(F \to M\) over \(M\).
+    \end{proposition}
+    \begin{proof}
+        A section \(\sigma\) assigns a linear map \(\sigma(p): E_p \to F_p\) to each \(p\). The corresponding homomorphism sends \(v \in E_p\) to \(\sigma(p)(v)\). In local coordinates it has the form \((p,v) \mapsto (p,A(p)v)\), where \(A\) is the smooth matrix of \(\sigma\). Conversely, a vector bundle homomorphism over \(M\) gives a section by restriction to each fibre. Its matrix entries are smooth since its columns are obtained by applying the homomorphism to the standard local frame. The constructions are inverse.
+    \end{proof}
+
+    \begin{definition}
+        The \emph{dual bundle} \(E^* \to M\) is \(\operatorname{Hom}(E,M \times \mathbb{R}) \to M\). Its fibre over \(p\) is the dual space of \(E_p\).
+    \end{definition}
+
+    \begin{example}
+        An inner product on \(E \to M\) gives a bundle isomorphism \(E \to E^*\), sending \(v \in E_p\) to \(w \mapsto \langle v,w\rangle\). In local coordinates its matrix is the invertible matrix of the inner product, so the map and its inverse are smooth.
+    \end{example}
+
+    \begin{example}
+        For a line bundle \(L \to M\), the map \(p \mapsto 1_{L_p}\) is a nowhere vanishing section of \(\operatorname{Hom}(L,L) \to M\). In every trivialisation its matrix is the identity. It gives a frame because \(\operatorname{Hom}(L,L) \to M\) has rank one. For a rank \(n\) bundle \(E \to M\), the fibrewise identities still give a section, but a frame for \(\operatorname{Hom}(E,E) \to M\) requires \(n^2\) independent sections. For example, if \(L \to \mathbb{RP}^2\) is tautological and \(E \to \mathbb{RP}^2\) is its direct sum with a trivial line bundle, the four matrix blocks give \(\operatorname{Hom}(E,E) \cong (\mathbb{RP}^2 \times \mathbb{R}^2) \oplus L \oplus L\), using \(L^* \cong L\). The characteristic classes computed below show that this bundle is nontrivial.
+    \end{example}
+
+    Linear maps into a direct sum are pairs of linear maps into its summands. This gives \(\operatorname{Hom}(E,F \oplus K) \cong \operatorname{Hom}(E,F) \oplus \operatorname{Hom}(E,K)\) as bundles over \(M\).
+
+    \section{Principal bundles}
+    
+    \begin{definition}
+        Let \(G\) be a Lie group. A \emph{principal bundle} with group \(G\) is a fibre bundle \(\pi: P \to M\) equipped with a right action \(\rho: P \times G \to P\) such that:
+        \begin{enumerate}[label=(\roman*)]
+            \item the action is free;
+            \item each fibre is exactly a single \(G\)-orbit;
+            \item at all points in \(M\) there exists a \emph{\(G\)-equivariant} local trivialisation \((U, \psi)\), meaning that the following diagram commutes
+            \[
+                \begin{tikzcd}
+                    P_{U} \times G \arrow[d,"\rho"] \arrow[rr,"\psi \times \operatorname{id}"] && U \times G \times G \arrow[d,"\operatorname{id} \times \mu"] \\
+                    P_{U} \arrow[rr,"\psi"]  && U \times G
+                \end{tikzcd}
+            \]
+            where \(\mu\) is multiplication in \(G\).
+        \end{enumerate}
+    \end{definition}
+
+    \begin{proposition}
+      In a principal fibre bundle, all fibres are diffeomorphic to the structure group.
+    \end{proposition}
+    \begin{proof}
+      Let \(\pi: P \to M\) be a principal bundle with group \(G\). Let \(p \in M\). Let \((U, \psi)\) be a \(G\)-equivariant local trivialisation at \(p\). Then
+      \[
+        \psi|_{P_{p} }: P_{p} \to \{p\} \times G \cong G
+      \]
+      is a smooth map. It is injective since \(\psi\) is. Given \(g \in G\), there is a unique \(u \in P_{U}\) such that \(\psi(u) = (p, g)\). Since \(\pi = \pi_U \circ \psi\), we have \(u \in P_{p}\), so \(\psi|_{P_{p} }\) is surjective also. The inverse is smooth because it is just the restriction of the smooth map \(\psi^{-1}\).
+    \end{proof}
+
+    \begin{example}
+        If \(P \to M\) is a principal \(G\)-bundle and the group \(G\) is trivial, then \(P \cong M\).
+    \end{example}
+
+\begin{proposition}\label{prop:principal-section}
+    A local section \(\sigma:U\to P\) of a principal \(G\)-bundle determines an equivariant diffeomorphism \(\theta_\sigma:U\times G\to P_U\) by \(\theta_\sigma(p,a)=\sigma(p)a\). Conversely, an equivariant trivialisation \(\psi:P_U\to U\times G\) determines the section \(\sigma(p)=\psi^{-1}(p,1)\).
+\end{proposition}
+\begin{proof}
+  Fix \(p \in U\). Choose a \(G\)-equivariant local trivialisation \(\psi: P_V \to V \times G\) with \(p \in V \subseteq U\). Define a smooth map \(h: V \to G\) by \(h(q) = \pi_G(\psi(\sigma(q)))\), so that \(\psi(\sigma(q)) = (q,h(q))\) for \(q \in V\). In these coordinates, the restriction of \(\theta_\sigma\) to \(V \times G\) is \((q,a) \mapsto (q,h(q)a)\), with smooth inverse \((q,b) \mapsto (q,h(q)^{-1}b)\).
+
+    The map \(\theta_\sigma\) is an equivariant bijection because the action is free and transitive on each fibre. Since the open sets \(V\) cover \(U\), the local formulas show that it and its inverse are smooth on their whole domains. Conversely, the map \(p \mapsto \psi^{-1}(p,1)\) is a smooth section for any equivariant trivialisation \(\psi\).
+\end{proof}
+
+    \begin{example}
+        Given a manifold \(M\) and a Lie group \(G\), let \(P = M \times G\) and define the map \(\pi: M \times G \to M\) as projection to the \(M\) coordinate. Let \(G\) act on \(P\) by \((m,g) \cdot a = (m,ga)\). This defines a principal \(G\)-bundle called the \emph{trivial} \(G\)-bundle over \(M\).
+    \end{example}
+
+    \begin{example}
+      Consider the covering map \(p: \mathbb{R} \to S^1\). Since it is a covering map, it is a fibre bundle. Let \(\mathbb{Z}\) act on \(\mathbb{R}\) by addition. This action is free, fibrewise, and transitive on fibres. The local trivialisations are \(\mathbb{Z}\)-equivariant. Therefore, \(p: \mathbb{R} \to S^1\) is a principal \(\mathbb{Z}\)-bundle.
+
+      As a fibre bundle, this is exactly the mapping torus given by the diffeomorphism \(n \mapsto n+1\) of \(\mathbb{Z}\).
+    \end{example}
+
+    \begin{example}
+      Let \(\pi:P\to M\) be a connected regular cover of finite degree, and let \(D\) be its group of deck transformations, with composition as multiplication. Give \(D\) the discrete topology and define a right action by \(x\cdot a=a^{-1}(x)\). Deck transformations act freely, and regularity says that \(D\) acts transitively on each fibre.
+
+      Choose an evenly covered connected open set \(U\subseteq M\) and a section \(\sigma:U\to P\) choosing one sheet. The map \(U\times D\to P_U\) given by \((p,a)\mapsto\sigma(p)\cdot a\) gives an equivariant local trivialisation.
+
+      In particular, every double cover over a connected base is a principal \(\mathbb{Z}_2\)-bundle. If the cover is connected this follows from the above construction. If not, let \(\mathbb{Z}_2\) act by the diffeomorphism which exchanges the two sheets of the cover.
+    \end{example}
+
+    \begin{example}
+        The \emph{Hopf fibration} is the map \(S^3\to\mathbb{CP}^1\) defined by \((z_0,z_1)\mapsto[z_0:z_1]\). The group \(U(1)\) acts on the right by \((z_0,z_1)a=(z_0a,z_1a)\). This action is free and its orbits are exactly the fibres. Over the affine chart \(\{[1:w] : w \in \mathbb{C}\} \subseteq \mathbb{CP}^1\), choose
+      \[
+          \sigma_0([1:w])=\frac{(1,w)}{\sqrt{1+|w|^2}}.
+      \]
+      The map \(([1:w],a)\mapsto\sigma_0([1:w])a\) is an equivariant trivialisation, with inverse taking \((z_0,z_1)\) to \(([z_0:z_1],z_0/|z_0|)\). A similar equivariant local trivialisation can be defined over \(\{[w:1] : w \in \mathbb{C}\} \subseteq \mathbb{CP}^1\). Thus this is a principal \(U(1)\)-bundle. The total space is the unit sphere bundle of the tautological complex line over \(\mathbb{CP}^1\).
+    \end{example}
+
+    \begin{definition}
+        Let \(P_1 \to M_1\) and \(P_2 \to M_2\) be principal \(G\)-bundles. A \emph{principal \(G\)-bundle homomorphism} is a fibre bundle homomorphism \((\Phi, \phi): (P_1 \to M_1) \to (P_2 \to M_2)\) such that \(\Phi(xa) = \Phi(x)a\) for all \(x \in P_1\) and all \(a \in G\).
+
+        A \emph{principal \(G\)-bundle isomorphism} is an invertible principal \(G\)-bundle homomorphism.
+    \end{definition}
+
+    \begin{definition}
+        Let \(M\) be a manifold. Let \(P_1 \to M\) and \(P_2 \to M\) be principal \(G\)-bundles over \(M\). A \emph{principal \(G\)-bundle homomorphism over \(M\)} is a fibre bundle homomorphism \(\Phi: P_1 \to P_2\) over \(M\) such that \(\Phi(xa) = \Phi(x)a\) for all \(x \in P_1\) and all \(a \in G\).
+    \end{definition}
+
+    As with fibre bundles, we have an identity homomorphism for each \(G\)-bundle, and we can compose \(G\)-bundle homomorphisms. An invertible \(G\)-bundle homomorphism is a \(G\)-bundle isomorphism.
+
+    Vector bundles have transition functions which take values in the general linear group. For a principal \(G\)-bundle trivialisation \(\psi_\alpha:P_{U_\alpha}\to U_\alpha\times G\), write \(\psi_\alpha(u)=(\pi(u),g_\alpha(u))\), where \(g_\alpha=\pi_G\circ\psi_\alpha\).
+
+    \begin{definition}
+        The corresponding \emph{transition functions} are \(g_{\beta\alpha}:U_\alpha\cap U_\beta\to G\), defined by \(g_{\beta\alpha}(p)=g_\beta(u)g_\alpha(u)^{-1}\) for \(u\in P_p\).
+    \end{definition}
+    If \(u\) is replaced by \(ua\), equivariance replaces both \(g_\alpha(u)\) and \(g_\beta(u)\) by their right products with \(a\), so the ratio is unchanged. Thus we have \(g_{\beta\alpha}\) as a function of \(p\).
+
+    \begin{proposition}
+      Let \(\pi: P \to M\) be a principal \(G\)-bundle. Let \((U_\alpha, \psi_\alpha)\) be local trivialisations covering \(M\). Let \(g_{\beta\alpha}\) be the transition functions corresponding to the cover. If \(U_\alpha \cap U_\beta \ne \varnothing\), then for all \(p \in U_\alpha \cap U_\beta\) and all \(h \in G\), we have \((\psi_\beta \circ \psi_\alpha^{-1})(p,h) = (p, g_{\beta\alpha}(p)h)\).
+    \end{proposition}
+    \begin{proof}
+      Since \(\psi_\alpha\) is a bijection, there is a unique \(u \in P_p\) such that \(\psi_\alpha(u) \allowbreak= (\pi(u), g_\alpha(u)) \allowbreak= (p,h)\). Then \(\psi_\beta(u) = (\pi(u), g_\beta(u))\). By definition of transition functions, \(g_{\beta\alpha}(p)g_\alpha(u) = g_\beta(u)\). So \(\psi_\beta(u) = (p, g_{\beta\alpha}(p)h)\).
+    \end{proof}
+
+    \begin{proposition}
+        The transition functions satisfy the \emph{cocycle condition}: for all \(\alpha\), \(\beta\) and \(\gamma\), and all \(p \in U_\alpha \cap U_\beta \cap U_\gamma\), we have \(g_{\gamma\alpha}(p) = g_{\gamma\beta}(p)g_{\beta\alpha}(p)\).
+    \end{proposition}
+    \begin{proof}
+        \(g_{\gamma\beta}(p)g_{\beta\alpha}(p) = g_\gamma(u)g_\beta(u)^{-1}g_\beta(u)g_\alpha(u)^{-1} = g_{\gamma\alpha}(p)\).
+    \end{proof}
+
+% Technical chart lemmas omitted from the exposition.
+%     Recall that we have a convenient way to equip a set with the structure of a smooth manifold given suitable `charts' that overlap smoothly:
+% 
+%     \begin{lemma}[Smooth manifold chart]
+%         Let \(M\) be a set and suppose we are given a collection \(\{U_\alpha\}\) of subsets of \(M\) and maps \(\varphi_\alpha: U_\alpha \to \mathbb{R}^n\) such that:
+%         \begin{enumerate}[label=(\roman*)]
+%             \item \(\varphi_\alpha\) is injective and has open image \(\varphi_\alpha(U_\alpha) \subseteq \mathbb{R}^n\) for all \(\alpha\);
+%             \item the set \(\varphi_\alpha(U_\alpha \cap U_\beta)\) is open in \(\mathbb{R}^n\) for all \(\alpha\) and \(\beta\);
+%             \item if \(U_\alpha \cap U_\beta \ne \varnothing\), then the map \(\varphi_\beta \circ \varphi_\alpha^{-1}: \varphi_\alpha(U_\alpha \cap U_\beta) \to \varphi_\beta(U_\alpha \cap U_\beta)\) is smooth;
+%             \item \(M\) is covered by a countable subcollection of \(\{U_\alpha\}\);
+%             \item for all distinct points \(p,q \in M\), either there exists \(U_\alpha\) containing both \(p\) and \(q\), or there exist disjoint sets \(U_\alpha\) and \(U_\beta\) separating \(p\) and \(q\).
+%         \end{enumerate}
+%         Then \(M\) has a unique smooth manifold structure such that all \((U_\alpha, \varphi_\alpha)\) are smooth charts. \qed
+%     \end{lemma}
+% 
+%     \myworries{Mention that the basis of the topology is given by \(\{\varphi_\alpha^{-1}(V) : V \subseteq \mathbb{R}^n \ \text{over all }\alpha\}\).}
+% 
+%     Using the smooth manifold chart lemma, we can prove a similar statement for principal bundles. Given a set and suitable `local trivialisations' whose overlap is determined by smooth \(G\)-valued functions, we can give the set the structure of a principal \(G\)-bundle. A proof of this fact for vector bundles (using instead linear transition functions) is given in \cite{alma991000193405401591}.
+% 
+%     \begin{lemma}[Principal bundle chart]
+%         Let \(M\) be a manifold and \(G\) a Lie group. Suppose that for each \(p \in M\) we are given a set \(P_p\). Define \(P = \bigsqcup_{p \in M}P_p\) and let \(\pi: P \to M\) be the map sending each element of \(P_p\) to \(p\). Suppose further that we are given:
+%         \begin{enumerate}[label=(\roman*)]
+%             \item an open cover \(\{U_\alpha\}\) of \(M\),
+%             \item for all \(\alpha\), a bijection \(\psi_\alpha: \textcolor{blue}{P_{U_\alpha}} \to U_\alpha \times G\) such that \(\pi = \pi_{U_\alpha} \circ \psi_\alpha\),
+%             \item for all \(\alpha,\beta\), a map \(g_{\beta\alpha}: U_\alpha \cap U_\beta \to G\) such that \((\psi_\beta \circ \psi_\alpha^{-1})(p,h) = (p,g_{\beta\alpha}(p)h)\) for all \(p \in U_\alpha \cap U_\beta\) and all \(h \in G\).
+%         \end{enumerate}
+%         Then \(\pi: P \to M\) has a unique principal \(G\)-bundle structure such that all \((U_\alpha, \psi_\alpha)\) are \(G\)-equivariant local trivialisations and the \(g_{\beta\alpha}\) are the transition functions corresponding to the cover \(\{U_\alpha\}\).
+%     \end{lemma}
+%     \begin{proof}
+%         For all \(\alpha\), let \(g_\alpha = \pi_G \circ \psi_\alpha\). For all \(\alpha\) and \(\beta\), if \(u \in \textcolor{blue}{P_{U_\alpha \cap U_\beta}}\), then \(\psi_\beta(\psi_\alpha^{-1}(\pi(u), g_\alpha(u))) = \psi_\beta(u) = (\pi(u), g_\beta(u))\). Thus by hypothesis (iii) we recover the formula \(g_\beta(u) = g_{\beta\alpha}(\pi(u))g_\alpha(u)\).
+%             
+%         We apply the smooth manifold chart lemma to give \(P\) the structure of a smooth manifold. Let \((V,\varphi)\) be a chart on \(M\) such that \(V \subseteq U_\alpha\) and let \((W, \chi)\) be a chart on \(G\). Let \(U_{\alpha,V,W} = \psi_\alpha^{-1}(V \times W)\) and define \(\Phi_{\alpha,V,W} = (\varphi \times \chi) \circ \psi_\alpha|_{U_{\alpha, V, W}}\). We show that the collection \(\{(U_{\alpha, V, W}, \Phi_{\alpha, V, W})\}\) satisfies the hypotheses (i)--(v) of the smooth manifold chart lemma.
+%         \begin{enumerate}[label=(\roman*)]
+%             \item \(\psi_\alpha\), \(\varphi\) and \(\chi\) are bijections, and \(\varphi\) and \(\chi\) have open images, so \(\Phi_{\alpha, V, W}\) is injective and has open image.
+%             \item Given \(U_{\alpha,V,W}\) and \(U_{\beta,X,Y}\), let \(F: V \times W \to G\) be (the restriction of) the map \(\pi_G \circ \psi_\beta \circ \psi_\alpha^{-1}\); that is, \(F(p,h) = g_{\beta\alpha}(p)h\) for all \(p \in V\) and all \(h \in W\). We will show that \(\psi_\alpha(U_{\alpha,V,W} \cap U_{\beta,X,Y}) = ((V \cap X) \times W) \cap F^{-1}(Y)\). Since \(V\), \(W\), \(X\) and \(Y\) are open, and \(F\), \(\varphi^{-1}\) and \(\chi^{-1}\) are continuous, this will give us that \(\Phi_{\alpha,V,W}(U_{\alpha,V,W} \cap U_{\beta,X,Y})\) is open.
+% 
+%             Given \((\pi(u), g_\alpha(u)) \in \psi_\alpha(U_{\alpha,V,W} \cap U_{\beta,X,Y})\), we have \(\pi(u) \in V \cap X\) and \(g_\beta(u) \in Y\). Since \(F(\pi(u), g_\alpha(u)) = g_{\beta\alpha}(\pi(u))g_\alpha(u) = g_\beta(u)\), we see that \((\pi(u), g_\alpha(u)) \in ((V \cap W) \times X) \cap F^{-1}(Y)\).
+% 
+%             Conversely, assume \((p,h) \in ((V \cap X) \times W) \cap F^{-1}(Y)\). Since \(\psi_\alpha\) is a bijection, there exists \(x \in \textcolor{blue}{P_{U_\alpha}}\) such that \(\psi_\alpha(x) = (p,h)\). Since \(h \in W\), we have \(x \in U_{\alpha,V,W}\). Note that \((\psi_\beta \circ \psi_\alpha^{-1})(p,h) = (p,g_{\beta\alpha}(p)h) \in X \times Y\), so \(x \in U_{\beta,X,Y}\). Therefore \((p,h) \in \psi_\alpha^{-1}(U_{\alpha,V,W} \cap U_{\beta,X,Y})\).
+% 
+%             \item The map \(\Phi_{\beta,X,Y} \circ \Phi_{\alpha,V,W}^{-1}\) takes an element \((r,s) \in \mathbb{R}^n \times \mathbb{R}^m\) to \[\left(\varphi_2\left(\varphi_1^{-1}(r)\right), \chi_2\left(g_{\beta\alpha}\left(\varphi_1^{-1}(r)\right)\chi_1^{-1}(s)\right)\right) \in \mathbb{R}^n \times \mathbb{R}^m,\] where \((V, \varphi_1)\) and \((X, \varphi_2)\) are charts on \(M\), and \((W, \chi_1)\) and \((Y, \chi_2)\) are charts on \(G\). This is a smooth map.
+%             \item Second countability of \(M\) and \(G\) guarantees that \(P\) is covered by countably many of the \(U_{\alpha,V,W}\).
+%             \item Let \(y,z \in P\) be distinct points. If \(\pi(y) \ne \pi(z)\), then there exist \(U_\alpha\) containing \(\pi(y)\) and \(U_\beta\) containing \(\pi(z)\) and coordinate domains \(V \subseteq U_\alpha\) and \(X \subseteq U_\beta\) on \(M\) separating \(\pi(y)\) and \(\pi(z)\). There are also coordinate domains \(W, Y \subseteq G\) containing \(g_\alpha(y)\) and \(g_\alpha(z)\) respectively. Then \(U_{\alpha,V,W}\) and \(U_{\beta,X,Y}\) contain \(y\) and \(z\) respectively, and the two are disjoint. If \(\pi(y) = \pi(z)\), then consider \(U_\alpha\) containing them and choose a coordinate domain \(V \subseteq U_\alpha\). Since \(y\) and \(z\) are distinct, it must be that \(g_\alpha(y) \ne g_\alpha(z)\), so there are coordinate domains \(W,Y \subseteq G\) separating them. Then \(U_{\alpha,V,W}\) and \(U_{\alpha,V,Y}\) contain \(y\) and \(z\) respectively, and the two are disjoint.
+%         \end{enumerate}
+%         Let \(G\) act on \(P\) on the right by \(xa = \psi_\alpha^{-1}(\pi(x), g_\alpha(x)a)\). This defines a smooth action which is free and transitive on fibres. The \(\psi_\alpha\) are diffeomorphisms.
+%     \end{proof}
+% 
+
+\begin{example}
+    Let \(E\to M\) have rank \(n\). A frame at \(p\) is a linear isomorphism \(\xi:\mathbb R^n\to E_p\), or equivalently the ordered basis \(\xi(e_1),\ldots,\xi(e_n)\). Set \(F(E)=\bigsqcup_{p\in M}F(E)_p\), where \(F(E)_p\) is the set of these isomorphisms, and let \(\pi:F(E)\to M\) send \(\xi\in F(E)_p\) to \(p\). Define the right action by \(\xi\cdot A=\xi\circ A\), for \(A\in GL_n(\mathbb R)\).
+
+    A vector bundle trivialisation \(\varphi:E_U\to U\times\mathbb R^n\) has fibre maps \(\varphi_p:E_p\to\mathbb R^n\). It gives a bijection \(\psi:F(E)_U\to U\times GL_n(\mathbb R)\) defined by \(\psi(\xi)=(p,\varphi_p\circ\xi)\). It can be checked that the maps \(\psi\) define a topology and smooth structure on \(F(E)\) making them \(GL_n(\mathbb{R})\)-equivariant local trivialisations. This is the \emph{frame bundle} of \(E\). For \(E=TM\) we write \(FM\).
+\end{example}
+
+\begin{definition}\label{def:reduction}
+  Let \(G\) be a Lie group and \(H\) be a closed subgroup. A \emph{reduction of the structure group} of a principal \(G\)-bundle \(\pi: P\to M\) to \(H\) is a principal \(H\)-bundle \(\pi_Q: Q\to M\) with an \(H\)-equivariant embedding \(j:Q\to P\) over \(M\) such that the \emph{extension map} \(Q\times_H G\to P\) defined by \([x,a]\mapsto j(x)a\) is an isomorphism of principal \(G\)-bundles. Here \(Q\times_H G\) is the quotient of \(Q\times G\) by \((x,a)\sim(xh,h^{-1}a)\), for \(h\in H\), with projection \([x,a]\mapsto\pi_Q(x)\) and right action \([x,a]b=[x,ab]\). Given \(p \in M\), a local trivialisation of \(Q\) at an open neighbourhood \(U\) of \(p\) provides an equivariant identification of \((Q \times_H G)_U\) with \(U \times G\), so this is a principal \(G\)-bundle.
+\end{definition}
+
+\begin{example}
+  An inner product on a rank \(n\) vector bundle \(E \to M\) gives the orthonormal frame subbundle \(P_O(E) \subseteq F(E)\). Orthonormal local frames exist by Gram-Schmidt, and give local sections and \(O(n)\)-equivariant trivialisations. This is a reduction from \(GL_n(\mathbb{R})\) to \(O(n)\). If \(E\) is oriented, positively oriented orthonormal frames give a further reduction \(P_{SO}(E) \subseteq P_O(E)\) to \(SO(n)\). In both cases the extension maps in these local trivialisations are the identity on \(U \times GL_n(\mathbb{R})\) and \(U \times O(n)\), respectively, thus isomorphisms.
+\end{example}
+
+    If \(E \to M\) and \(E' \to M\) are isomorphic vector bundles over \(M\), then \(FE \to M\) and \(FE' \to M\) are isomorphic principal \(GL_n(\mathbb{R})\)-bundles over \(M\). Indeed, let \(\Phi: E \to E'\) be a vector bundle isomorphism. Then
+    \begin{align*}
+      \widetilde{\Phi}: FE &\to FE' \\
+      (p, \xi) &\mapsto (p, \Phi \circ \xi)
+    \end{align*}
+    is a principal \(GL_n(\mathbb{R})\)-bundle isomorphism.
+    
+    \begin{example}
+      Let \(H\) be a closed subgroup of a Lie group \(G\). The quotient \(G/H\) is a smooth manifold, and \(\pi:G\to G/H\) is a smooth submersion. The right action \(g\cdot h=gh\) of \(H\) on \(G\) is free, and its orbits are exactly the fibres. A local section \(\sigma:U\to G\) exists by the submersion theorem. The map \(U\times H\to G_U\) given by \((p,h)\mapsto\sigma(p)h\) has smooth inverse \(g\mapsto(\pi(g),\sigma(\pi(g))^{-1}g)\), so gives an equivariant trivialisation. See \cite{alma991000193405401591} the homogeneous space construction.
+    \end{example}
+
+    If \(\pi_P: P \to M\) is a principal \(G\)-bundle, and \(G\) acts on another manifold \(F\) on the left, then we can construct an \(F\)-bundle associated to the bundle \(\pi_P: P \to M\). \(G\) acts on the product \(P \times F\) by \((x,f) a = (xa, a^{-1}f)\). We denote the orbit space by \(P \times_G F = (P \times F)/G\). Let \(\widetilde{\pi}: P \times F \to M\) be the map \((x,f) \mapsto \pi_P(x)\). Note that \(\widetilde{\pi}((x,f)a) = \widetilde{\pi}(xa,a^{-1}f) = \pi_P(xa) = \pi_P(x)\). Therefore, since the action of \(G\) on \(P \times F\) is smooth and free, if we can show that it is proper, then by the quotient manifold theorem there will be a smooth induced map \(\pi: P \times_G F \to M\).
+
+    Let \(K \subseteq P \times F \times P \times F\) be compact, and let \((x_i, f_i, a_i)\) be a sequence in the preimage of \(K\) under the group action. By compactness, after passing to a subsequence, there exists \((y,g,x,f) \in K\) such that \(x_ia_i \to y\) and \(a_i^{-1}f_i \to g\) and \(x_i \to x\) and \(f_i \to f\). Let \(p = \pi_P(x)\) and let \((U,\psi)\) be a \(G\)-equivariant local trivialisation of \(P\) at \(p\). Since \(x_i \to x\), we have \(\pi_P(x_i) \to p\), so eventually all \(x_i\) lie in \(P_U\). Let \(p_i \in U\) and \(h_i \in G\) be such that \(\psi(x_i) = (p_i, h_i)\). Since \(x_i \to x\), we have \(\psi(x_i) \to \psi(x)\). Let \((p, h) = \psi(x)\). Then we know \(p_i \to p\) and \(h_i \to h\). Since \(x_ia_i \to y\), we have \(\psi(x_ia_i) \to \psi(y)\). Since \(\psi(x_ia_i) = (p_i, h_ia_i)\) and \(p_i \to p\), we can write \(\psi(y) = (p, k)\), for some \(k \in G\) such that \(h_i a_i \to k\). Then \(a_i = h_i^{-1}h_ia_i\) converges to \(h^{-1}k\). Therefore \((x_i, f_i, a_i) \to (x, f, h^{-1}k)\), so the action is proper.
+
+    For \(p \in M\), there is a \(G\)-equivariant local trivialisation \((U, \psi)\) of \(P\) at \(p\). Writing \(\psi(u) = (\pi_P(u), g(u))\), the map
+    \begin{align*}
+        \varphi: (P\times_G F)_U &\to U \times F \\
+        [(u,f)] &\mapsto (\pi_P(u), g(u)f)
+    \end{align*}
+    is a well-defined local trivialisation of \(P \times_G F\) at \(p\). Thus \(\pi: P \times_G F \to M\) is an \(F\)-bundle.
+    
+    \begin{definition}
+        Let \(P \to M\) be a principal \(G\)-bundle and \(F\) a manifold. Suppose that \(G\) acts on \(F\) on the left. The \emph{associated \(F\)-bundle} to \(P \to M\) is the fibre bundle \(\pi: P \times_G F \to M\).
+    \end{definition}
+
+    In particular, this gives us ways to construct vector bundles. If \(P \to M\) is a principal \(G\)-bundle and \(\rho: G \to GL(V)\) is a representation of \(G\), then \(G\) acts on \(V\) by \(a \cdot v = \rho(a)v\), so we can make the vector bundle \(P \times_G V \to M\). To define its vector space structure at \(p\), choose \(x\in P_p\) and transport the vector space structure of \(V\) by \(v\mapsto[x,v]\). If \(x\) is replaced by \(xa\), the coordinate changes by the linear isomorphism \(\rho(a)\), so addition and scalar multiplication do not depend on the choice. In an equivariant trivialisation, the associated coordinates have transition maps \(\rho(g_{\beta\alpha}(p))\), which are linear. These are therefore vector bundle trivialisations, not just fibre bundle trivialisations.
+
+    In fact, all vector bundles arise this way.
+
+    \begin{proposition}
+        Let \(E \to M\) be a rank \(n\) vector bundle, and let \(FE \to M\) be its frame bundle. Then \(E \to M\) and \(FE \times_{GL_n(\mathbb{R})} \mathbb{R}^n \to M\) are isomorphic vector bundles over \(M\).
+    \end{proposition}
+    \begin{proof}
+        Let \(\widetilde{\Phi}: FE \times \mathbb{R}^n \to E\) be the map \((\xi, v) \mapsto \xi(v)\). For all \(A \in GL_n(\mathbb{R})\), we have \(\widetilde{\Phi}((\xi, v) A) = \widetilde{\Phi}(\xi A, A^{-1}v) = \xi(v) = \widetilde{\Phi}(\xi, v)\). Therefore we get a map \(\Phi: FE \times_{GL_n(\mathbb{R})} \mathbb{R}^n \to E\). This map commutes with the projections. For \(p \in M\), consider a local trivialisation of \(E \to M\) at \(p\). This gives a local trivialisation of \(FE \times_{GL_n(\mathbb{R})} \mathbb{R}^n \to M\). Then under the identifications given by these local trivialisations, \(\Phi\) restricts to the identity near \(p\). Since the local trivialisations are linear when restricted to the fibre, this shows that \(\Phi\) is linear when restricted to the fibre. Thus \(\Phi\) is a local diffeomorphism and a bundle homomorphism over \(M\).
+
+        For all points \(x \in E\), if \(x\) is in the fibre over \(p \in M\), let \(\Psi: E \to FE \times_{GL_n(\mathbb{R})}\mathbb{R}^n\) be the map sending \(x\) to \([(\xi, \xi^{-1}(x))]\), for any choice \(\xi\) of frame at \(p\). The choice of frame does not matter: if we instead choose \(\xi A\) for some \(A \in GL_n(\mathbb{R})\), then \([(\xi A, (\xi A)^{-1}(x))] = [(\xi A, A^{-1} \xi^{-1}(x))] = [(\xi, \xi^{-1}(x))]\). It can be easily seen that \(\Phi\) and \(\Psi\) are inverse to each other. Thus \(\Phi\) is a bijective local diffeomorphism and vector bundle homomorphism over \(M\), which means it is a smooth vector bundle isomorphism over \(M\).
+    \end{proof}
+
+    \begin{proposition}
+        Let \(P \to M\) be a principal \(GL_n(\mathbb{R})\)-bundle, and let \(E = P \times_{GL_n(\mathbb{R})} \mathbb{R}^n\) be the associated rank \(n\) vector bundle. Then \(P \to M\) and \(FE \to M\) are isomorphic principal \(GL_n(\mathbb{R})\)-bundles over \(M\).
+    \end{proposition}
+    \begin{proof}
+        Define the map
+        \begin{align*}
+            \Phi: P &\to FE \\
+            \Phi(x)(v) &= [(x,v)].
+        \end{align*}
+        \(\Phi(x)\) is a linear isomorphism and therefore genuinely an element of \(FE\). This commutes with the projections and actions of \(GL_n(\mathbb{R})\). For \(p \in M\), consider a \(GL_n(\mathbb{R})\)-equivariant local trivialisation of \(P \to M\) at \(p\). This gives a local trivialisation of \(FE \to M\) at \(p\). Under the identifications given by these local trivialisations, \(\Phi\) restricts to the identity near \(p\). Therefore \(\Phi\) is a local diffeomorphism and a principal \(GL_n(\mathbb{R})\)-bundle homomorphism over \(M\).
+
+        Define \(\Psi: FE \to P\) as the map sending a frame \(\xi\) to the unique point \(y \in P\) such that \(\xi(v) = [(y, v)]\) for all \(v \in \mathbb{R}^n\). Given \(\xi \in FE\) and \(A \in GL_n(\mathbb{R})\), let \(y = \Psi(\xi)\), so that \(\xi(v) = [(y, v)]\) for all \(v \in \mathbb{R}^n\). Then \((\xi A)(v) = \xi(Av) = [(y,Av)] = [(yA, v)]\) for all \(v \in \mathbb{R}^n\). This means that \(\Psi(\xi A) = yA = \Psi(\xi)A\), so \(\Psi\) commutes with the actions of \(GL_n(\mathbb{R})\). It is clear that \(\Phi\) and \(\Psi\) are inverses to each other. Since \(\Phi\) is a local diffeomorphism, it is smooth and its inverse \(\Psi\) is smooth as well. Therefore \(\Phi\) is a principal \(GL_n(\mathbb{R})\)-bundle isomorphism over \(M\).
+    \end{proof}
+
+    Thus we have a correspondence up to isomorphisms between rank \(n\) vector bundles and principal \(GL_n(\mathbb{R})\)-bundles.
+    
+    \section{Universal bundles and classifying spaces}
+    A universal bundle of a Lie group \(G\) is a principal \(G\)-bundle from which every principal \(G\)-bundle arises by pullback, with the map defining the pullback unique up to homotopy. The first example we will see of this is the universal \(GL_n(\mathbb{R})\)-bundle, which we derive in a naive way from the classification of vector bundles.
+
+    \begin{definition}
+        Let \(\pi: E \to M\) be a fibre bundle and let \(f: N \to M\) be a smooth map. The \emph{pullback} of \(\pi: E \to M\) by \(f\) is \(f^*E \to N\), where
+        \[
+            f^*E = \left\{(p,x) \in N \times E\; \middle| \; f(p) = \pi(x)\right\}
+        \]
+        and the map is \((p,x) \mapsto p\).
+    \end{definition}
+
+    If \(M\) and \(N\) are manifolds, the pullback of a fibre bundle over \(M\) by a map \(f: N \to M\) is a fibre bundle over \(N\) with the same model fibre. Indeed, Let \(\pi: E \to M\) be a fibre bundle over \(M\) with model fibre \(F\). Given \(p \in N\), let \((V, \psi)\) be a local trivialisation of \(\pi: E \to M\) at \(f(p)\). Let \(U = f^{-1}(V)\) and define
+    \begin{align*}
+        \varphi: (f^*E)_{f^{-1}(V)} &\to f^{-1}(V) \times F \\
+        (u,x) &\mapsto \left(u, \pi_F\left(\psi(x)\right)\right)
+    \end{align*}
+    This is a smooth map with smooth inverse \((v,y) \mapsto (v,\psi^{-1}(f(v), y))\), so \(f^*E \to N\) is a fibre bundle.
+
+    If we have a principal \(G\)-bundle \(P \to M\), then the pullback \(f^*P \to N\) has a right action of \(G\) given by \((p,x) \cdot a = (p, x \cdot a)\). In this case, the local trivialisations given above are \(G\)-equivariant, and \(f^*P \to N\) is a principal \(G\)-bundle.
+
+    The following properties follow directly from the definition. Pullback preserves rank and bundle isomorphisms. The pullback of \(M\times F\to M\) is \(N\times F\to N\), and \(1_M^*E\cong E\). If \(g:L\to N\), then \(g^*(f^*E)\cong(f\circ g)^*E\). For vector bundles, \(f^*(E\oplus E')\cong f^*E\oplus f^*E'\), by \((p,(x,y))\mapsto((p,x),(p,y))\). These maps are fibrewise linear, and in local trivialisations are the identity. Pullback along an inclusion \(U\to M\) is the restriction \(E_U\to U\).
+
+\begin{proposition}\label{prop:pullback-sphere}
+    Let \(E\to M\) have an inner product, and equip \(f^*E\to N\) with the pullback inner product. Then \(S(f^*E)\cong f^*S(E)\) as sphere bundles over \(N\).
+\end{proposition}
+\begin{proof}
+    Both total spaces are the set \(\{(p,x)\in N\times E\mid f(p)=\pi(x),\ \|x\|_{f(p)}=1\}\), with projection to \(p\). Their local sphere bundle trivialisations agree, so the identity gives the isomorphism.
+\end{proof}
+
+\begin{example}
+    Pull the M\"obius line bundle over \(S^1\) back along \(z\mapsto z^k\). In the interval model, its transition sign becomes \((-1)^k\), so the pullback is trivial for even \(k\) and is the M\"obius bundle for odd \(k\). The corresponding statement for its sphere double cover follows from Proposition~\ref{prop:pullback-sphere}.
+\end{example}
+
+
+    \begin{example}
+        Let \(f: M \to \{*\}\) be the unique map to a point, and regard \(\mathbb{R}^n \to \{*\}\) as a vector bundle. Its pullback has total space \(\{(p,v) \mid p \in M,v \in \mathbb{R}^n\}\), so it is the trivial bundle \(M \times \mathbb{R}^n \to M\). Thus every trivial vector bundle is a pullback of a vector bundle over a point.
+    \end{example}
+
+For the next three results, bundles and bundle maps are continuous. Let \(I = [0,1]\).
+
+\begin{lemma}\label{lem:bundle-slabs}
+  Let \(a<c<b\). A vector bundle over \(X\times[a,b]\) is trivial if it is trivial over \(X\times[a,c]\) and \(X\times[c,b]\).
+\end{lemma}
+\begin{proof}
+  Write the two trivialisations as in the picture.
+
+  \begin{center}
+    \begin{tikzpicture}[>=stealth]
+      \fill[blue!8] (0,0) rectangle (8,1.8);
+      \fill[blue!12] (0,.9) rectangle (8,1.8);
+      \draw[->] (0,0) -- (8.5,0) node[right] {\(X\)};
+      \draw[->] (0,0) -- (0,2.1) node[above] {\([a,b]\)};
+      \draw (0,.9) -- (8,.9) node[right] {\(t=c\)};
+      \draw (0,1.8) -- (8,1.8);
+      \node[left] at (0,0) {\(a\)};
+      \node[left] at (0,.9) {\(c\)};
+      \node[left] at (0,1.8) {\(b\)};
+      \node at (4,.45) {\(\varphi_1(p,t,x) = (p,t,g_1(p,t)x)\)};
+      \node at (4,1.35) {\(\varphi_2(p,t,x) = (p,t,g_2(p,t)x)\)};
+    \end{tikzpicture}
+  \end{center}
+
+  Replacing \(\varphi_2\) with
+  \[
+    \widetilde{\varphi}_2(p,t,x) = \left(p,t,g_1(p,c)g_2(p,c)^{-1}g_2(p,t)x\right),
+  \]
+  gives a global trivialisation.
+\end{proof}
+
+\begin{lemma}\label{lem:bundle-cylinders}
+  If \(E \to X \times I\) is a vector bundle, then each \(p\in X\) has an open neighbourhood \(U\) such that \(E\) is trivial over \(U\times I\).
+\end{lemma}
+\begin{proof}
+  Fix \(p \in X\). We have local trivialisations at \((p, t)\) for all \(t \in I\). We can find an open rectangle within each of these trivialisations containing \((p,t)\). Compactness of \(I\) implies we can cover \(\{p\} \times I\) with finitely many of these rectangles \(\{U_1 \times B_1, \dots, U_k \times B_k\}\). Shrinking the \(B_i\), we get that \(E \to X \times I\) is trivial over \(U_1 \times [t_0, t_1], \dots, U_k \times [t_{k-1}, t_k]\). Let \(U = U_1 \cap \cdots U_k\), then lemma \ref{lem:bundle-slabs} implies \(E\) is trivial over \(U \times I\).
+\end{proof}
+
+\begin{proposition}\label{prop:bundle-interval}
+  Let \(X\) be compact Hausdorff. If \(E \to X \times I\) is a vector bundle, then its restrictions to \(X\times\{0\}\) and \(X\times\{1\}\) are isomorphic as bundles over \(X\).
+\end{proposition}
+\begin{proof}
+  By Lemma~\ref{lem:bundle-cylinders} and compactness, choose a finite open cover \(U_1,\ldots,U_m\) with trivialisations over \(U_i\times I\).
+
+  Let \(\{\varphi_i\}\) be a partition of unity subordinate to the cover \(\{U_i\}\). Let \(\psi_0=0\) and \(\psi_i=\sum_{j\le i}\varphi_j\), and let \(X_i\) be the graph of \(\psi_i\) in \(X \times I\). Let \(E_i \to X_i\) be the restrictions of the bundle \(E \to X\times I\) to each \(X_i\). There are homeomorphisms \(h_i: X_i \to X_{i-1}\) given by the projection \((p,\psi_i(p))\mapsto(p,\psi_{i-1}(p))\), which lift to homeomorphisms \(\widetilde{h}_i: E_i \to E_{i-1}\). Indeed, \(X_i\) and \(X_{i-1}\) agree over \(X\setminus\operatorname{supp}\varphi_i\), so we can define \(\widetilde{h}_i\) to be the identity there, and over \(U_i\) we have coordinates under which we define \(\widetilde{h}_i(p, \psi_i(p), x) = (p, \psi_{i-1}(p), x)\). The two formulas agree on the intersection of these open sets, since \(\varphi_i\) vanishes there. Clearly, \(\widetilde{h}_i\) is an isomorphism on fibres, so is a bundle isomorphism. Composing we get \(E_m \cong E_0\), which is exactly what we wanted.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1.75cm,>=stealth]
+      \fill[blue!8] (2,0) rectangle (4.8,1);
+      \fill[blue!12] (2.5,0) rectangle (4.3,1);
+      \draw[->] (0,0) -- (7.35,0) node[right] {\(X\)};
+      \draw[->] (0,0) -- (0,1.14) node[above] {\(I\)};
+      \node[left] at (0,0) {\(0\)};
+      \node[left] at (0,1) {\(1\)};
+      \draw[densely dotted] (0,1) -- (6.1,1) node[right] {\(X_m\)};
+      \node at (3.4,1.14) {\(U_i\)};
+      \draw[thick] (0.2,0.26) -- (6.1,0.26) node[right] {\(X_{i-1}\)};
+      \draw[thick,blue!65!black] (0.2,0.26) -- (2.5,0.26)
+        .. controls (2.9,0.26) and (2.9,0.74) .. (3.4,0.74)
+        .. controls (3.9,0.74) and (3.9,0.26) .. (4.3,0.26)
+        -- (6.1,0.26);
+      \node[blue!65!black,right] at (3.65,0.74) {\(X_i\)};
+      \draw[->,thick] (3.4,0.70) -- (3.4,0.30);
+      \node[below] at (3.4,0) {\(\operatorname{supp}\varphi_i\)};
+      \node[below] at (6.1,0) {\(X_0\)};
+    \end{tikzpicture}
+  \end{center}
+\end{proof}
+
+For smooth bundles, one small adjustment to the gluing argument gives smooth trivialisations. On an overlap about \(t=c\), let \(A(p,t)=g_1(p,t)g_2(p,t)^{-1}\). Instead of using \(A(p,c)\), use \(A(p,h(t))\), where \(h\) is smooth, equals \(t\) near \(c\), and is constant with value \(c\) outside a slightly larger interval contained in the overlap. The modified second trivialisation then agrees with the first on a whole neighbourhood of the joining slice, so their union is smooth. The same proof works for principal bundles, replacing linear coordinate changes by left multiplication in \(G\). Thus the cylinder lemma also holds for smooth vector bundles and smooth principal bundles. Additionally, the hypothesis that \(X\) is compact can be weakened to paracompact, by using a partition of unity. Thus we immediately obtain the following stronger result.
+
+\begin{theorem}
+    Homotopic smooth maps \(f_0,f_1:N\to M\) give isomorphic pullbacks of a smooth vector bundle or principal \(G\)-bundle over \(M\). \qed
+\end{theorem}
+
+\begin{example}
+    Every smooth vector bundle and every smooth principal bundle over a contractible manifold is trivial.
+  \end{example}
+
+
+    \begin{proposition}
+        \label{prop:pullback-associated}
+        Let \(P \to M\) be a principal \(G\)-bundle, let \(F\) be a manifold with a smooth left action of \(G\), and let \(f: N \to M\) be smooth. Then \(f^*P \times_G F \cong f^*(P \times_G F)\) as fibre bundles over \(N\).
+    \end{proposition}
+    \begin{proof}
+        Send \([((p,x),v)]\) to \((p,[(x,v)])\). Replacing \((x,v)\) by \((xa,a^{-1}v)\) for \(a \in G\) gives the same point on both sides. Conversely, for \((p,[(x,v)])\) in the pullback, \(x\) lies over \(f(p)\), so \(((p,x),v)\) gives a class in \(f^*P \times_G F\) independent of the representative. The two maps are inverse, and in the local trivialisations over \(f^{-1}(U)\) induced by a trivialisation of \(P \to M\) over \(U\), they are both the identity. In particular, they are smooth. For an associated vector bundle the isomorphism is linear on each fibre.
+    \end{proof}
+
+    Taking the frame bundle commutes with taking pullbacks of vector bundles. That is, if \(M\) and \(N\) are manifolds, and \(f: N \to M\) a smooth map, then given a vector bundle \(E \to M\), the principal \(GL_n(\mathbb R)\)-bundles \(f^*FE\to N\) and \(F(f^*E)\to N\) are isomorphic. The map sends \((p,\xi)\), where \(\xi:\mathbb R^n\to E_{f(p)}\), to the frame \(v\mapsto(p,\xi(v))\) of \((f^*E)_p\). It is equivariant and is the identity in the induced local trivialisations.
+
+
+    Given a rank \(n\) vector bundle \(E \to M\), we have for each point \(p\in M\) an abstract vector space \(E_p\). The idea behind the classification of vector bundles is to find a single big space containing all fibres of all rank \(n\) vector bundles in a way such that the bundle \(E \to M\) can be recovered from the map \(p\mapsto E_p\). This space is the Grassmannian. In order to realise fibres \(E_p\) as points in a Grassmannian, we need \(E_p\) not just to be an abstract vector space, but a linear subspace of some \(\mathbb{R}^N\), which the following proposition achieves.
+
+    \begin{proposition}
+        If \(M\) is a compact manifold and \(E \to M\) is a vector bundle, then there exists a finite \(N\) such that \(E \to M\) is isomorphic to a subbundle of the trivial bundle \(M \times \mathbb{R}^N \to M\).
+    \end{proposition}
+    \begin{proof}
+        \cite{hatcher17} 1.4
+    \end{proof}
+
+    So there is a bundle inclusion \(E \to M \times \mathbb{R}^N\). Since it is linear on each fibre, this inclusion gives us a smooth map
+    \begin{align*}
+        \overline{f}: M &\to Gr_n\left(\mathbb{R}^N\right) \\
+        p &\mapsto E_p
+    \end{align*}
+    However, the constant \(N\) depends on the bundle \(E \to M\). We therefore use the infinite Grassmannian, so that every rank \(n\) vector bundle has a map \(f: M \to Gr_n(\mathbb{R}^\infty)\).
+
+    \begin{proposition}
+        All rank \(n\) vector bundles over a compact manifold are isomorphic to a pullback of the tautological vector bundle \(\gamma_n \to Gr_n(\mathbb{R}^\infty)\).
+    \end{proposition}
+    \begin{proof}
+        We have seen that a rank \(n\) vector bundle \(E \to M\) gives us a map \(f: M \to Gr_n(\mathbb{R}^\infty)\). Note
+        \begin{align*}
+            f^*\gamma_n &= \left\{(p,W,v) \in M \times \gamma_n \; \middle|\; E_p = W\right\} \\
+            &= \left\{(p,E_p,v) : p\in M,\ v \in E_p\right\}.
+        \end{align*}
+        So each fibre is \((f^*\gamma_n)_{p} = \{(p, E_p, v) : v \in E_p\} \cong E_p\). Thus \(f^*\gamma_n \cong E\).
+    \end{proof}
+
+    Recall that homotopic maps give isomorphic pullbacks. Write \([M, Gr_n(\mathbb{R}^\infty)]\) to denote the set of homotopy classes of maps \(M \to Gr_n(\mathbb{R}^\infty)\).
+
+    \begin{proposition}
+        Let \(M\) be a compact manifold. The map
+        \[
+            [M, Gr_n(\mathbb{R}^\infty)] \to \left\{\parbox{12em}{\centering isomorphism classes of rank $n$ vector bundles over $M$}\right\} 
+        \]
+        given by pullback of the tautological vector bundle is a bijection. 
+    \end{proposition}
+    \begin{proof}
+      We follow \cite{hatcher17} Theorem 1.16. Surjectivity was proved above. Suppose \(f_0^*\gamma_n\cong f_1^*\gamma_n\), and identify both pullbacks with a bundle \(E\to M\). Projection onto the vector coordinate gives maps \(g_0,g_1:E\to\mathbb R^\infty\), each linear and injective on every fibre, with \(g_i(E_p)=f_i(p)\).
+      \[
+        \begin{tikzcd}
+          E \arrow[r,"\cong"] \arrow[rd] & f_i^*\gamma_n \arrow[d] \arrow[r,"\widetilde{f}_i"] & \gamma_n \arrow[d] \arrow[r,"\pi"] & \mathbb{R}^\infty \\
+          {} & M \arrow[r,"f_i"] & Gr_n\left(\mathbb{R}^\infty\right) & {}
+        \end{tikzcd}
+      \]
+
+      Define linear inclusions \(J_0,J_1:\mathbb R^\infty\to\mathbb R^\infty\) by
+      \begin{align*}
+          J_0(x_1,x_2,\ldots)&=(x_1,0,x_2,0,\ldots), &&&
+          J_1(x_1,x_2,\ldots)&=(0,x_1,0,x_2,\ldots).
+      \end{align*}
+      For \(0\leq t<1\), both \((1-t)1+tJ_i\) are injective, as can be checked by induction. At \(t=1\), injectivity is that of \(J_i\). Thus we have homotopies from \(g_0\) to \(J_0g_0\) and from \(g_1\) to \(J_1g_1\), through fibrewise linear injections. The maps
+      \[
+          (1-t)J_0g_0+tJ_1g_1:E\to\mathbb R^\infty
+      \]
+      are also fibrewise injective: their two summands have disjoint coordinate supports, so an element in the kernel must vanish under at least one of the injective \(g_i\). Concatenating the first homotopy, this one, and the reverse of the second gives a homotopy \(g_t\) from \(g_0\) to \(g_1\). Therefore \(p\mapsto g_t(E_p)\) is a homotopy from \(f_0\) to \(f_1\).
+    \end{proof}
+
+    We can avoid the need for compactness by cleverly using a partition of unity, which gives us our full classification theorem.
+
+    \begin{theorem}
+        For all manifolds \(M\), the map
+        \[
+            [M, Gr_n(\mathbb{R}^\infty)] \to \left\{\parbox{12em}{\centering isomorphism classes of rank $n$ vector bundles over $M$}\right\}
+        \]
+        given by pullback of the tautological vector bundle is a bijection. \qed
+    \end{theorem}
+
+    This automatically gives us a classification result for principal \(GL_n(\mathbb{R})\)-bundles. Every principal \(GL_n(\mathbb{R})\)-bundle \(P \to M\) is isomorphic to \(FE \to M\), for a unique (up to isomorphism) vector bundle \(E \to M\). Since \(E \to M\) is isomorphic to \(f^* \gamma_n \to M\) for a map \(f: M \to Gr_n(\mathbb{R}^\infty)\) unique up to homotopy, we have an isomorphism of principal bundles \(P \cong F(f^*\gamma_n) = f^*(F \gamma_n)\). We will denote the frame bundle of the tautological bundle by \(\widehat{V}_n(\mathbb{R}^\infty) \to Gr_n(\mathbb{R}^\infty)\). The total space of this bundle is called the \emph{non-compact Stiefel manifold}. This is our first example of a universal bundle.
+
+    \begin{definition}
+        Let \(G\) be a Lie group. A principal \(G\)-bundle \(EG \to BG\) is \emph{universal} if for all principal \(G\)-bundles \(P \to M\), there exists a map \(f: M \to BG\), unique up to homotopy, such that \(f^*EG \to M\) and \(P \to M\) are isomorphic principal \(G\)-bundles.
+
+        We call \(BG\) a \emph{classifying space} for \(G\) and \(f\) a \emph{classifying map}.
+    \end{definition}
+
+    \begin{proposition}
+        Classifying spaces of Lie groups are unique up to homotopy equivalence.
+    \end{proposition}
+    \begin{proof}
+        Suppose two principal \(G\)-bundles \(EG \to BG\) and \((EG)' \to (BG)'\) are both universal. By universality, we have maps \(f: (BG)' \to BG\) and \(f': BG \to (BG)'\) such that \((EG)' \cong f^*EG\) and \(EG \cong (f')^*(EG)'\). Pulling back the composition, we see
+        \[
+            \left(f \circ f'\right)^*EG \cong \left(f'\right)^*f^* EG \cong (f')^*(EG)' \cong EG
+        \]
+        and similarly \((f' \circ f)^*(EG)' \cong (EG)'\). By universality, this means \(f \circ f' \simeq \operatorname{id}_{BG}\) and \(f' \circ f \simeq \operatorname{id}_{(BG)'}\). Thus \(BG \simeq (BG)'\).
+    \end{proof}
+
+    \begin{theorem}
+        Let \(G\) be a Lie group. A principal \(G\)-bundle is universal if and only if its total space is contractible.
+    \end{theorem}
+    \begin{proof}
+        \cite{DoldAlbrecht1963PoUi} 7.5
+    \end{proof}
+
+    \begin{example}
+        Earlier we saw a principal \(\mathbb{Z}\)-bundle \(\mathbb{R} \to S^1\). Since \(\mathbb{R}\) is contractible, this bundle is universal for \(\mathbb{Z}\), and \(S^1\) is the classifying space.
+    \end{example}
+
+    \begin{example}
+      Let us see if we can find a universal bundle for \(O(n)\). Instead of taking the frame bundle of the tautological bundle, we take the orthonormal frame bundle. We denote this bundle by \(V_n(\mathbb{R}^\infty) \to Gr_n(\mathbb{R}^\infty)\). The total space \(V_n(\mathbb{R}^\infty)\) is called the \emph{Stiefel manifold}. The non-compact Stiefel manifold \(\widehat{V}_n(\mathbb{R}^\infty)\) is the total space of a universal bundle for \(GL_n(\mathbb{R})\). Therefore, \(\widehat{V}_n(\mathbb{R}^\infty)\) is contractible. The Stiefel manifold \(V_n(\mathbb{R}^\infty)\) is a deformation retract of \(\widehat{V}_n(\mathbb{R}^\infty)\), which can be seen by Gram-Schmidt, for example. Therefore \(V_n(\mathbb{R}^\infty)\) is also contractible, so \(V_n(\mathbb{R}^\infty) \to Gr_n(\mathbb{R}^\infty)\) is universal.
+
+        The universal bundle of \(SO(n)\) can be found similarly by introducing orientation. For each \(N\), we let the \emph{oriented Grassmannian} \(\widetilde{Gr}_n(\mathbb{R}^N)\) be the space of all \(n\)-dimensional oriented linear subspaces of \(\mathbb{R}^N\). Then the \emph{infinite oriented Grassmannian} is the infinite union of the oriented Grassmannians over all \(N\), equipped with the weak topology. It admits a vector bundle with total space
+        \[
+            \widetilde{\gamma}_n = \left\{(W, \mathcal{O}, v) \in \widetilde{Gr}_n\left(\mathbb{R}^\infty\right) \times \mathbb{R}^\infty \; \middle| \; v \in W\right\}
+        \]
+        and projection \((W, \mathcal{O}, v) \mapsto (W, \mathcal{O})\). Since an ordered basis uniquely determines an orientation, its positively oriented orthonormal frame bundle, which is a principal \(SO(n)\)-bundle, is once again \(V_n(\mathbb{R}^\infty)\), which we have seen is contractible.
+    \end{example}
+
+    \begin{theorem}
+        For all Lie groups \(G\), there exists a principal \(G\)-bundle with contractible total space.
+    \end{theorem}
+    \begin{proof}[Construction only]
+      This is the construction of \cite{Milnor1956UniversalII}. We define the \emph{\(n\)-fold join} of \(G\) to be the set of formal sums
+      \[
+          G^{*n} = \left\{\sum_{i=1}^n t_ig_i : g_i \in G,t_i \ge 0, \sum_{i=1}^n t_i = 1\right\}.
+      \]
+      We define the \emph{infinite join} as
+      \[
+          EG = \bigcup_{n=1}^\infty G^{*n}.
+      \]
+      Two formal sums are identified when their weights agree and their group coordinates agree wherever the weight is nonzero. Thus coordinates with zero weight are ignored. Equip \(EG\) with the \emph{strong topology}. Explicitly, it is generated by the sets \(t_i^{-1}(O)\), for \(O\) open in \([0,1]\), and the sets \(\{\sum_jt_jg_j\mid t_i>0,\ g_i\in V\}\), for \(V\) open in \(G\).
+
+      There is an obvious right action of \(G\) on \(EG\) by multiplication:
+      \[
+          \left(\sum t_i g_i\right) \cdot g = \sum t_i\left(g_ig\right).
+      \]
+      On the open set of orbits with \(t_i>0\), replace each \(g_j\) by \(g_jg_i^{-1}\) to choose a representative whose \(i^\text{th}\) coordinate is \(1\). Multiplying that representative on the right by \(a\in G\) gives a principal trivialisation; its inverse sends a representative to its orbit and its coordinate \(g_i\). These maps are continuous for the stated topology. Thus \(EG\to EG/G\) is a principal \(G\)-bundle. Its total space is contractible by \cite{DoldAlbrecht1963PoUi} §8.1.
+
+      (Milnor proved in his paper that \(EG\) is weakly contractible, which is not quite good enough here.)
+    \end{proof}
+
+    \begin{corollary}
+        All Lie groups admit a universal bundle. \qed
+    \end{corollary}
+
+    
+The following two lemmas identify line bundles, double covers and degree one cohomology classes.
+\begin{lemma}\label{lem:line-bundles-double-covers}
+    For a manifold \(M\), isomorphism classes of line bundles over \(M\) are in bijection with isomorphism classes of double covers of \(M\). The correspondence sends \(L\) to its sphere bundle \(S(L)\).
+\end{lemma}
+\begin{proof}
+Let \(L \to M\) be a line bundle. Choose an inner product on \(L \to M\) and form the sphere bundle \(S(L)\to M\) (Example~\ref{ex:sphere-bundle}). Then \(S(L)\) is a double cover of \(M\). Conversely, let \(Q \to M\) be a double cover. Equivalently, it is a principal \(\mathbb{Z}_2\)-bundle. Let \(\tau: Q \to Q\) be the non-trivial deck transformation. That is, for all \(p \in M\), there is a neighbourhood of \(p\) in which \(\tau\) looks like the map \((q, \pm 1) \mapsto (q, \mp 1)\). Let \(\rho\) be the usual \(1\)-dimensional representation of \(\mathbb{Z}_2\), and form the associated line bundle \(Q \times_{\mathbb{Z}_2} \mathbb{R}\).
+
+      Give the associated line its inner product \(\|[q,t]\|=|t|\), which is well defined since the change of representative changes \(t\) only by a sign. The double cover \(S(Q \times_{\mathbb{Z}_2} \mathbb{R}) \to M\) is isomorphic to the double cover \(Q \to M\) by the maps
+      \begin{align*}
+        \Phi: Q &\to S(Q \times_{\mathbb{Z}_2} \mathbb{R}) &&& \Psi: S(Q \times_{\mathbb{Z}_2} \mathbb{R}) &\to Q \\
+        q &\mapsto [(q, 1)] &&& [(q, 1)] &\mapsto q \\
+                           &&&& [(q, -1)] &\mapsto \tau(q)
+      \end{align*}
+      Given a line bundle \(L \to M\), the bundle \(S(L) \times_{\mathbb{Z}_2} \mathbb{R} \to M\) is isomorphic to \(L \to M\) by the map
+      \begin{align*}
+        \Phi: S(L) \times_{\mathbb{Z}_2} \mathbb{R} &\to L \\
+        [(x, t)] &\mapsto tx
+      \end{align*}
+      which is a linear isomorphism of fibres, thus a bundle isomorphism.
+\end{proof}
+
+\begin{lemma}\label{lem:double-cover-cohomology}
+    For a manifold \(M\), isomorphism classes of double covers of \(M\) are in bijection with \(H^1(M;\mathbb Z_2)\). If \(f:M\to\mathbb{RP}^\infty\) classifies a line bundle \(L\), the class corresponding to \(S(L)\) is \(f^*a\), where \(a\) is the nonzero class in \(H^1(\mathbb{RP}^\infty;\mathbb Z_2)\).
+\end{lemma}
+\begin{proof}
+First assume that \(M\) is connected. Let \(Q \to M\) be a double cover. Let \(\tau:Q\to Q\) be the involution exchanging the two points of each fibre. Fix \(p \in M\) and a point \(\widetilde p\) above it. For a loop \(\gamma\) based at \(p\), lift \(\gamma\) to a path \(\widetilde\gamma\) starting at \(\widetilde p\). Define \(\mu([\gamma])\) to be \(0\) if \(\widetilde\gamma(1)=\widetilde p\) and \(1\) if \(\widetilde\gamma(1)=\tau(\widetilde p)\). This gives a homomorphism \(\mu: \pi_1(M,p) \to \mathbb{Z}_2\). If \(Q\) is connected, the loops which lift to loops at \(\widetilde p\) are precisely those in the subgroup \(\pi_1(Q,\widetilde p) \subseteq \pi_1(M, p)\). Thus \(\mu\) is precisely the quotient map, identifying \(\pi_1(M, p)/\pi_1(Q, \widetilde{p}) = \mathbb{Z}_2\). Conversely, every non-zero homomorphism \(\mu: \pi_1(M, p) \to \mathbb{Z}_2\) has an index two kernel \(\ker \mu \subseteq \pi_1(M, p)\), which determines a unique connected double cover up to isomorphism. If \(Q\) is disconnected, each component maps diffeomorphically onto \(M\), giving the trivial double cover and the zero homomorphism. Thus the isomorphism classes of double covers are in bijective correspondence with homomorphisms \(\mu: \pi_1(M, p) \to \mathbb{Z}_2\). Since we are assuming \(M\) is connected, we need not worry about the base point \(p\). The universal coefficient theorem and the identification of \(H_1(M;\mathbb{Z})\) with the abelianisation of \(\pi_1(M)\) give
+      \[
+        H^1(M;\mathbb{Z}_2) = \operatorname{Hom}(\pi_1(M,p),\mathbb{Z}_2).
+      \]
+
+Let \(a\in H^1(\mathbb{RP}^\infty;\mathbb Z_2)\) be the nonzero class and let \(f: M \to \mathbb{RP}^\infty\) classify a line bundle \(L \to M\). The class corresponding to the double cover \(S(\gamma_1) \to \mathbb{RP}^\infty\) is \(a\). Indeed, the loop of lines spanned by \((\cos(\pi t),\sin(\pi t))\) for \(0 \le t \le 1\) lifts to a path of unit vectors ending at the negative of its starting vector. Thus the class of the cover is nonzero, and \(a\) is the only nonzero class of degree one.
+
+      Pullback the inner product on \(\gamma_1 \to \mathbb{RP}^\infty\) to \(L \cong f^*\gamma_1\), so that \(S(L) \cong f^*S(\gamma_1)\) over \(M\) by Proposition~\ref{prop:pullback-sphere}. For a loop \(\gamma\) in \(M\), its lift to \(f^*S(\gamma_1)\) is the path \((\gamma(t),\widetilde{f\circ\gamma}(t))\). This is a loop if and only if \(\widetilde{f\circ\gamma}\) is a loop. Thus the homomorphism corresponding to the cover \(S(L) \to M\) is exactly the homomorphism \(\mu\circ f_*\) on fundamental groups, where \(\mu\) is the homomorphism corresponding to the cover \(S(\gamma_1) \to \mathbb{RP}^\infty\). In other words, the cohomology class corresponding to the line bundle \(L \to M\) is \(f^*a\).
+
+      If \(M\) is disconnected, the entire argument can be applied to each connected component.
+\end{proof}
+
+\end{document}
+

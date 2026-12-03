@@ -1,0 +1,279 @@
+%!tex root: ./main.tex
+\documentclass[./main.tex]{subfiles}
+\begin{document}
+    \section{Stiefel-Whitney classes}
+
+    We have seen that a rank \(n\) vector bundle \(E \to M\) is isomorphic to a pullback \(f^*\gamma_n \to M\), where \(f: M \to Gr_n(\mathbb{R}^\infty)\) is unique up to homotopy. Thus the isomorphism class of the bundle is determined by a homotopy class of maps. In general, these homotopy classes are difficult to compute. We aim to extract invariants which are easier to work with and which still distinguish some of the bundles over \(M\).
+
+    Cohomology gives one way to do this. A class on \(Gr_n(\mathbb{R}^\infty)\) can be pulled back along \(f\) to give a class on \(M\). Throughout this section, products of cohomology classes mean cup products.
+
+    \begin{definition}
+        Let \(R\) be a commutative ring. Fix \(u \in H^k(Gr_n(\mathbb{R}^\infty); R)\). The \emph{characteristic class} determined by \(u\) assigns to each rank \(n\) vector bundle \(E \to M\) the class \(c(E) = f^*u \in H^k(M; R)\), where \(f\) is a classifying map for \(E \to M\). We call \(u\) the corresponding \emph{universal class}.
+    \end{definition}
+
+    Since homotopic maps induce the same homomorphism on cohomology, this does not depend on the choice of classifying map. In particular, isomorphic bundles have equal characteristic classes.
+
+    We will work with \(R = \mathbb{Z}_2\).
+
+    \begin{proposition}
+        Let \(E \to M\) be a rank \(n\) vector bundle and \(g: N \to M\) a smooth map. Then \(c(g^*E) = g^*c(E)\).
+    \end{proposition}
+    \begin{proof}
+        If \(f\) classifies \(E \to M\), then \(f \circ g\) classifies \(g^*E \to N\), because \((f \circ g)^*\gamma_n \cong g^*(f^*\gamma_n) \cong g^*E\). Thus \(c(g^*E) = (f \circ g)^*u = g^*f^*u = g^*c(E)\).
+    \end{proof}
+
+    This property is called \emph{naturality}. It allows computations over one base to be pulled back to another.
+
+    Let us first consider line bundles, which are vector bundles of rank one. Their classifying space is \(Gr_1(\mathbb{R}^\infty) = \mathbb{RP}^\infty\). We have \(H^k(\mathbb{RP}^m;\mathbb{Z}_2) \cong \mathbb{Z}_2\) for \(0 \le k \le m\), and the other cohomology groups are trivial.
+
+    For \(m \ge 1\), let \(a\) be the unique non-zero degree \(1\) cohomology class.
+The calculation that \(a^k\ne0\) for \(k\leq m\) is \cite{alma995708574401591} Theorem 3.12. Then,
+    \begin{align*}
+        H^*(\mathbb{RP}^m;\mathbb{Z}_2) \cong \mathbb{Z}_2[a]/(a^{m+1}), &&&
+        H^*(\mathbb{RP}^\infty;\mathbb{Z}_2) \cong \mathbb{Z}_2[a].
+    \end{align*}
+    The calculation of the cohomology ring can be found in \cite{alma995708574401591} 3.2.
+
+    \begin{definition}
+      The \emph{first Stiefel-Whitney class} of a line bundle \(L \to M\), denoted \(w_1(L)\), is the characteristic class corresponding to the non-zero cohomology class \(a \in H^1(\mathbb{RP}^\infty; \mathbb{Z}_2)\).
+    \end{definition}
+
+    \begin{example}
+      A line bundle over \(S^1\) can be represented by a sign. The positive sign gives the trivial line bundle, and the negative sign gives the M\"obius bundle. The trivial line bundle has first Stiefel-Whitney class zero, because trivial bundles are pullbacks of bundles over a point, and a point has trivial degree \(1\) cohomology. The tautological line bundle over \(\mathbb{RP}^1\cong S^1\) is the M\"obius bundle. To see this, use the unit vector \((\cos(\pi t),\sin(\pi t))\) in its fibre over the line it spans. When \(t\) goes from \(0\) to \(1\), the base returns to the same line but the vector changes sign. Its classifying map is the inclusion \(\iota:\mathbb{RP}^1\to\mathbb{RP}^\infty\), because the tautological line pulls back to itself under that inclusion. The ring calculation above gives \(\iota^*a\ne0\), so its first Stiefel-Whitney class is nonzero.
+    \end{example}
+
+    \begin{theorem}\label{prop:line-bundles-w1}
+        \color{black}
+        For a manifold \(M\), the map
+        \[
+            w_1: \left\{\parbox{12em}{\centering isomorphism classes of line bundles over \(M\)}\right\}
+            \to H^1(M;\mathbb{Z}_2)
+        \]
+        is a bijection.
+    \end{theorem}
+    \begin{proof}
+      This follows immediately from Lemmas~\ref{lem:line-bundles-double-covers} and~\ref{lem:double-cover-cohomology}, since \(w_1(L)=f^*a\) for a classifying map \(f\).
+    \end{proof}
+
+    The bijection is also proved in \cite{hatcher17} 3.10. The proof here combines the unit sphere bundle construction from \cite{hatcher17} §1.1 with the classification of covering spaces and the degree one cohomology identification.
+
+    \begin{example}
+        Let \(\Sigma_g\) be the closed connected orientable surface of genus \(g\). Its first cohomology group with \(\mathbb{Z}_2\) coefficients is isomorphic to \((\mathbb{Z}_2)^{2g}\). Thus there are exactly \(2^{2g}\) isomorphism classes of line bundles over \(\Sigma_g\).
+    \end{example}
+
+    This gives a case where cohomology counts bundles exactly. In higher rank, equal characteristic classes need not imply that the bundles are isomorphic.
+
+    We now consider orientations. An orientation of a vector space is an equivalence class of ordered bases, where two bases are equivalent if and only if the change of basis has positive determinant. A local frame of \(E \to M\) gives a smoothly varying basis in each fibre, and so gives a choice of orientation throughout its domain. To orient the whole bundle, these local choices must agree on overlaps.
+
+    \begin{definition}
+        An \emph{orientation} of a vector bundle \(E \to M\) is a choice of orientation of each fibre such that every point of \(M\) has a neighbourhood with a positively oriented local frame. The bundle is \emph{orientable} if it admits an orientation.
+    \end{definition}
+
+    \begin{proposition}
+        Let \(E \to M\) be a rank \(n\) vector bundle, with \(n \ge 1\). The following are equivalent.
+        \begin{enumerate}[label=(\roman*)]
+            \item The bundle \(E \to M\) is orientable.
+            \item There are local trivialisations whose transition functions take values in \(GL_n^+(\mathbb{R})\).
+            \item There is a principal \(SO(n)\)-bundle of positively oriented orthonormal frames inside its orthonormal frame bundle.
+        \end{enumerate}
+    \end{proposition}
+    \begin{proof}
+        (i) implies (ii), because local frames provide local trivialisations, and if we choose positively oriented local frames, then the transition maps for these trivialisations will have positive determinant. Conversely, we can pullback the standard bases via local trivialisations to get local frames, and if the transition maps have positive determinant then the local frames agree on orientation, so (ii) implies (i).
+
+        To prove (i) implies (iii), apply Gram-Schmidt to positively oriented local frames, which gives positively oriented orthonormal frames. Applying matrices in \(SO(n)\) to a local frame gives all other positively oriented orthonormal frames. Conversely, (iii) implies (ii), since we have local sections of the principal \(SO(n)\)-bundle, which are positively oriented local frames. The change of basis between two positively oriented bases has positive determinant.
+    \end{proof}
+
+This is the reduction from \(O(n)\) to \(SO(n)\) described in Definition~\ref{def:reduction} and its frame bundle example.
+
+    Let \(E \to M\) be a vector bundle of positive rank. Let \(\operatorname{Or}(E)\) consist of pairs \((p,\mathcal{O})\), where \(\mathcal{O}\) is an equivalence class of ordered bases of \(E_p\) under changes of basis with positive determinant. Let \(\pi: \operatorname{Or}(E) \to M\) send \((p,\mathcal{O})\) to \(p\).
+
+    A local frame over \(U \subseteq M\) defines a bijection \(\varphi: \operatorname{Or}(E)_U \to U \times \{1,-1\}\) in the following way: send \((p,\mathcal{O})\) to \((p,1)\) when the frame represents \(\mathcal{O}\), and send to \((p,-1)\) otherwise. Give \(\operatorname{Or}(E)\) the topology in which a set \(S \subseteq \operatorname{Or}(E)\) is open if and only if its images \(\varphi(S\cap\operatorname{Or}(E)_U)\) are open. On an overlap, changing the frame multiplies the second coordinate by the sign of the determinant of the change of basis. This sign is locally constant, so the transitions are diffeomorphisms. The topology is clearly Hausdorff and second countable. Thus \(\operatorname{Or}(E) \to M\) is a smooth double cover.
+
+    \begin{definition}
+      Let \(E \to M\) be a vector bundle of positive rank. Its \emph{orientation double cover} is \(\operatorname{Or}(E) \to M\). Its \emph{orientation line bundle} is the associated line bundle \(\operatorname{Or}(E) \times_{\mathbb{Z}_2} \mathbb{R}\) obtained from the usual \(1\)-dimensional representation of \(\mathbb{Z}_2\).
+    \end{definition}
+
+    \begin{example}
+      The orientation double cover of a trivial bundle is the trivial disconnected cover \(M \times \mathbb{Z}_2 \to M\).
+    \end{example}
+
+    \begin{example}
+      Let \(E \to S^1\) be the M\"obius bundle. Let \(\gamma\) be the loop winding around \(S^1\) one time. We can lift this loop to a path \(\widetilde{\gamma} \subseteq \operatorname{Or}(E)\), which is a path connecting the two points in \(\operatorname{Or}(E)\) lying over \(\gamma(0)\). Thus \(\operatorname{Or}(E)\) is the connected double cover of \(S^1\).
+    \end{example}
+
+    \begin{definition}
+      The \emph{first Stiefel-Whitney class} of a vector bundle \(E \to M\) of positive rank is the first Stiefel-Whitney class of its orientation line bundle.
+    \end{definition}
+
+    By Theorem~\ref{prop:line-bundles-w1}, \(w_1(E)\) is the cohomology class of the homomorphism defined by lifting loops to \(\operatorname{Or}(E)\). Indeed, the sphere bundle of the orientation line bundle is \(\operatorname{Or}(E) \to M\). Thus \(w_1(E)\) assigns \(0\) or \(1\) to a loop according to whether it preserves or reverses orientation. This description of \(w_1\) is given in \cite{hatcher17} §3.1. For a line bundle \(L \to M\), we have \(S(L) = \operatorname{Or}(L)\), so the definitions agree in rank one.
+
+    \begin{proposition}
+        A vector bundle \(E \to M\) of positive rank is orientable if and only if \(w_1(E) = 0\).
+    \end{proposition}
+    \begin{proof}
+      We may assume without loss of generality that \(M\) is connected. A section of \(\operatorname{Or}(E) \to M\) assigns to each \(p \in M\) a pair \((p,\mathcal{O})\). It is smooth exactly when its sign coordinate in every local covering trivialisation is locally constant. Thus smooth sections of the cover are precisely orientations of \(E \to M\), and \(E \to M\) is orientable if and only if \(\operatorname{Or}(E) \to M\) is the trivial double cover.
+
+      Suppose first that \(E \to M\) is orientable. Let \(\sigma\) be the section given by an orientation and let \(\tau\) be the \(\mathbb{Z}_2\) action exchanging the two orientations in each fibre. Define
+      \begin{align*}
+        M \times \{1,-1\} &\to \operatorname{Or}(E) \\
+        (p,1) &\mapsto \sigma(p) \\
+        (p,-1) &\mapsto \tau(\sigma(p)).
+      \end{align*}
+      This is an isomorphism of covers. Hence every loop lifts to a loop and \(w_1(E)=0\).
+
+      Conversely, suppose \(w_1(E)=0\). Theorem~\ref{prop:line-bundles-w1} implies that the orientation line bundle is trivial, which implies that the double cover \(\operatorname{Or}(E) \to M\) is trivial. So \(E \to M\) is orientable.
+    \end{proof}
+
+    In \cite{hatcher17} 3.11, orientability is expressed by the existence of a lift of the classifying map \(f: M \to Gr_n(\mathbb{R}^\infty)\) to the oriented Grassmannian. The orientation cover of the tautological bundle is the oriented Grassmannian over the ordinary Grassmannian. Since \(E \to M\) is classified by \(f\), its orientation cover is isomorphic to the pullback of this cover. In the pullback, a section has the form \(p \mapsto (p,\widetilde f(p))\). The condition for this pair to lie in the pullback is exactly that \(\widetilde f(p)\) projects to \(f(p)\), which is the condition that \(\widetilde f\) lifts \(f\).
+
+    \begin{proposition}
+        If \(f: N \to M\) is smooth and \(E \to M\) is a vector bundle of positive rank, then \(w_1(f^*E) = f^*w_1(E)\).
+    \end{proposition}
+    \begin{proof}
+      A local frame \(\sigma_1,\ldots,\sigma_n\) over \(U \subseteq M\) pulls back to the local frame over \(f^{-1}(U)\) whose \(i^\text{th}\) section sends \(p\) to \((p,\sigma_i(f(p)))\). The identification of \(E_{f(p)}\) with \((f^*E)_p\) carries an orientation of the first fibre to an orientation of the second. This gives an isomorphism \(f^*\operatorname{Or}(E) \cong \operatorname{Or}(f^*E)\) over \(N\).
+
+      Pullback commutes with taking the associated line bundle by Proposition~\ref{prop:pullback-associated}. Thus the orientation line bundle of \(f^*E \to N\) is isomorphic to the pullback of the orientation line bundle of \(E \to M\). The result follows from naturality of \(w_1\) for line bundles.
+    \end{proof}
+
+    Taking \(u = w_1(\gamma_n)\) and a classifying map \(f\) gives \(w_1(E) = f^*u\). Thus \(w_1\) is a characteristic class.
+
+    The first class belongs to a sequence of classes characterised by the following properties.
+
+    \begin{theorem}
+      There exists a sequence of assignments of cohomology classes \(w_i(E) \in H^i(M;\mathbb{Z}_2)\) to vector bundles \(E \to M\), depending only on their isomorphism classes, such that
+      \begin{enumerate}[label=(\roman*)]
+        \item \(w_0(E) = 1\);
+        \item \(w_i(E) = 0\) for all \(i > \operatorname{rank}E\);
+        \item \(w_i(f^*E) = f^*w_i(E)\) for all maps \(f: N \to M\);
+        \item \(w(E \oplus F) = w(E)w(F)\), where \(w(E) = \sum_{i \ge 0}w_i(E)\);
+        \item \(w_1(\gamma_1) = a\), the degree one generator of \(H^*(\mathbb{RP}^\infty;\mathbb{Z}_2)\).
+      \end{enumerate}
+      Moreover, the sequence of assignments with these properties is unique.
+    \end{theorem}
+    \begin{proof}[Proof of existence]
+      See \cite{hatcher17} 3.1 or \cite{alma993570494401591} §8.
+    \end{proof}
+
+    (ii) ensures that the sum in (iv) is finite. The cohomology classes \(w_i(E)\) are called the \emph{Stiefel-Whitney classes} of \(E \to M\), and \(w(E)\) is its \emph{total Stiefel-Whitney class}. Property (iv) is the \emph{Whitney sum formula}. By (iii) and (v), a line bundle \(L\) with classifying map \(f\) has \(w_1(L) = f^*a\). By (i) and (ii), it has \(w(L) = 1 + w_1(L)\). For a rank \(n\) vector bundle \(E \to M\) with classifying map \(f: M \to Gr_n(\mathbb{R}^\infty)\), property (iii) gives \(w_i(E) = f^*w_i(\gamma_n)\). Thus every Stiefel-Whitney class is a characteristic class, with universal class \(w_i(\gamma_n)\).
+
+    To prove uniqueness, we compare bundles with direct sums of line bundles.
+
+    \begin{lemma}[Splitting principle]
+      Let \(E \to M\) be a vector bundle. There exists a space \(\mathcal{F}(E)\) and a map \(q: \mathcal{F}(E) \to M\) such that the induced homomorphism on cohomology is injective and \(q^*E \to \mathcal{F}(E)\) is isomorphic to a direct sum of line bundles.
+    \end{lemma}
+    \begin{proof}
+      Let \(\pi: P(E) \to M\) be the bundle whose fibre over \(p\) consists of lines in \(E_p\). Choose an inner product on \(E \to M\) and pull it back to \(\pi^*E \to P(E)\). It has a line subbundle \(L\), whose fibre \(L_\ell\) at a line \(\ell\) is \(\ell\) itself. The orthogonal complement \(L^\perp\) has rank one less than the rank of \(E\), since pullbacks preserve rank. Repeat this process now with \(L^\perp \to P(E)\), and so on. After finitely many steps, the pullback \(q^*E \to \mathcal{F}(E)\) splits into line bundles.
+
+      It follows from the Leray-Hirsch theorem (not described here) that the induced map \(q^*: H^*(M; \mathbb{Z}_2) \to H^*(\mathcal{F}(E); \mathbb{Z}_2)\) is injective. Details can be found in \cite{hatcher17}.
+    \end{proof}
+
+    \begin{proof}[Proof of uniqueness in the theorem]
+        Write \(q^*E \cong L_1 \oplus \cdots \oplus L_n\) over \(\mathcal{F}(E)\). Suppose \(w_i\) and \(w_i'\) are two sequences satisfying the axioms. Let \(x_j = w_1(L_j)\). We have seen that axioms (iii) and (v) determine the class associated to \(L_j\), so \(x_j = w_1'(L_j)\) also. The Whitney sum formula gives
+        \[
+          w(q^*E) = w'(q^*E) = \prod_{j=1}^n(1+x_j).
+        \]
+        So the degree \(i\) class associated to \(q^*E\) is the degree \(i\) term of this polynomial. Thus naturality and injectivity of \(q^*\) give \(w_i(E) = w_i'(E)\).
+    \end{proof}
+
+    \begin{proposition}
+        All positive degree Stiefel-Whitney classes of a trivial bundle are zero.
+    \end{proposition}
+    \begin{proof}
+        Every trivial bundle is the pullback of a bundle over a point. All positive degree cohomology groups of a point are zero, so the result follows from naturality.
+    \end{proof}
+
+    \begin{corollary}
+        The total Stiefel-Whitney class of a trivial bundle is \(1\), and Whitney sum with a trivial bundle has no effect on the Stiefel-Whitney classes. \qed
+    \end{corollary}
+
+    In low degrees, the Whitney sum formula says
+    \begin{align*}
+        w_1(E \oplus F) &= w_1(E) + w_1(F), \\
+        w_2(E \oplus F) &= w_2(E) + w_1(E)w_1(F) + w_2(F).
+    \end{align*}
+    The following example shows that the second class can distinguish bundles whose first classes agree.
+
+    \begin{example}
+      Recall that \(H^*(\mathbb{RP}^2;\mathbb{Z}_2) \cong \mathbb{Z}_2[a]/(a^3)\), where \(a\) is the degree \(1\) non-zero class. Let \(L \to \mathbb{RP}^2\) be the tautological line bundle. Its classifying map is the inclusion into \(\mathbb{RP}^\infty\), so \(w_1(L) = a\). The Whitney sum formula gives \(w(L \oplus L) = (1+a)^2 = 1+a^2\). So the first Stiefel-Whitney class of \(L \oplus L \to \mathbb{RP}^2\) vanishes, implying that it is orientable. It is not trivial, since its second Stiefel-Whitney class is \(a^2 \ne 0\).
+    \end{example}
+
+    \begin{definition}
+      Let \(M\) be a manifold. Its \emph{Stiefel-Whitney classes} are \(w_i(M) = w_i(TM)\).
+    \end{definition}
+
+    In particular, a manifold \(M\) is orientable if and only if \(w_1(M) = 0\).
+
+    \begin{example}
+      Since \(TS^n \oplus (S^n \times \mathbb{R}) \to S^n\) and \(S^n \times \mathbb{R}^{n+1} \to S^n\) are isomorphic bundles, we have \(w_i(TS^n) = 0\) for all \(i > 0\). This does not imply that \(TS^n \to S^n\) is trivial. For example, by the hairy ball theorem, in even dimensions, the tangent bundle \(TS^{2m} \to S^{2m}\) does not admit a nowhere vanishing section, thus is not trivial.
+    \end{example}
+
+    We now compute the Stiefel-Whitney classes of projective space, following \cite{alma993570494401591} section 4.1.
+
+    \begin{lemma}
+        Let \(L \to \mathbb{RP}^n\) be the tautological line bundle and let \(L^\perp \to \mathbb{RP}^n\) be its orthogonal complement. Then \(T\mathbb{RP}^n \cong \operatorname{Hom}(L,L^\perp)\) as bundles over \(\mathbb{RP}^n\).
+    \end{lemma}
+    \begin{proof}
+      Let \(q: S^n \to \mathbb{RP}^n\) be the covering map. It is a local diffeomorphism, identifying \(T_pS^n = p^\perp\) with \(T_{[p]}\mathbb{RP}^n\) for all \(p \in S^n\). Let \(a: S^n \to S^n\) be the antipodal map \(p \mapsto -p\). Then \(q \circ a = q\), so \(dq_p = dq_{-p} \circ da_p = -dq_{-p}\). So every tangent vector \(dq_p(v) \in T_{[p]}\mathbb{RP}^n\) can also be written \(dq_{-p}(-v)\).
+
+For \(p\in S^n\) and \(v\in p^\perp=T_pS^n\), define
+\begin{align*}
+  A_{p,v}: \mathbb{R}p &\to p^\perp &&& \Phi:T\mathbb{RP}^n&\to\operatorname{Hom}(L,L^\perp) \\
+  tp &\mapsto tv &&& dq_p(v) &\mapsto (\mathbb Rp,\ A_{p,v}) 
+\end{align*}
+Replacing \((p,v)\) by \((-p,-v)\) gives the same linear map, so \(\Phi\) is independent of the chosen lift of the tangent vector. The formula is smooth in local coordinates and is a linear isomorphism on each fibre, with inverse \((\mathbb Rp,A)\mapsto dq_p(A(p))\). Thus it is a vector bundle isomorphism.
+    \end{proof}
+
+
+    \begin{lemma}
+        Let \(L \to \mathbb{RP}^n\) be the tautological line bundle. There is a bundle isomorphism
+        \[
+            T\mathbb{RP}^n \oplus \left(\mathbb{RP}^n \times \mathbb{R}\right) \cong L^{\oplus(n+1)}
+        \]
+        over \(\mathbb{RP}^n\).
+    \end{lemma}
+    \begin{proof}
+        There is a nowhere zero section of \(\operatorname{Hom}(L,L) \to \mathbb{RP}^n\) given by the identity map \(\sigma(\ell) = 1_\ell\), so this is a trivial line bundle. The preceding lemma and the decomposition \(L^\perp \oplus L \cong \mathbb{RP}^n \times \mathbb{R}^{n+1}\) therefore give
+        \begin{align*}
+            T\mathbb{RP}^n \oplus \left(\mathbb{RP}^n \times \mathbb{R}\right)
+            &\cong \operatorname{Hom}\left(L,L^\perp\right) \oplus \operatorname{Hom}(L,L) \\
+            &\cong \operatorname{Hom}\left(L,\mathbb{RP}^n \times \mathbb{R}^{n+1}\right) \\
+            &\cong \left(L^*\right)^{\oplus (n+1)}.
+        \end{align*}
+        An inner product identifies \(L\) with \(L^*\) by sending \(v \in \ell\) to the functional \(w \mapsto \langle v,w\rangle\) on \(\ell\). Thus the last bundle is isomorphic to the sum of \(n+1\) copies of \(L \to \mathbb{RP}^n\).
+    \end{proof}
+
+    \begin{example}
+      Recall that the cohomology ring of \(\mathbb{RP}^n\), for \(n \ge 1\), is \(\mathbb{Z}_2[a]/(a^{n+1})\), where \(a\) is the degree \(1\) non-zero class. For the tautological line bundle, we have \(w_1(L) = a\), because its classifying map is the inclusion into \(\mathbb{RP}^\infty\). By the preceding lemma and the Whitney sum formula, we have \(w(\mathbb{RP}^n) = (1+a)^{n+1}\), so
+        \[
+            w_i(\mathbb{RP}^n) = \binom{n+1}{i}a^i,
+        \]
+        with coefficients taken modulo 2. In particular,
+        \begin{align*}
+            w_1\left(\mathbb{RP}^n\right) &= (n+1)a, &&&
+            w_2\left(\mathbb{RP}^n\right) &= \binom{n+1}{2}a^2.
+        \end{align*}
+        Thus projective space is orientable exactly when the dimension is odd.
+    \end{example}
+
+
+    \begin{theorem}
+        Let \(u_i = w_i(\gamma_n)\). The cohomology ring of the infinite Grassmannian is
+        \[
+            H^*(Gr_n(\mathbb{R}^\infty);\mathbb{Z}_2)
+            \cong \mathbb{Z}_2[u_1,\ldots,u_n],
+        \]
+        where \(u_i\) has degree \(i\).
+    \end{theorem}
+    \begin{proof}
+      See \cite{alma993570494401591} 7.1 or \cite{hatcher17} 3.9.
+    \end{proof}
+
+    Let \(c\) be the characteristic class determined by \(u\). By this theorem, \(u = p(u_1,\ldots,u_n)\) for a polynomial \(p\). Pullback preserves sums and cup products, so
+    \[
+        c(E) = f^*u = p\left(f^*u_1,\ldots,f^*u_n\right)
+        = p\left(w_1(E),\ldots,w_n(E)\right).
+    \]
+    Thus every characteristic class with \(\mathbb{Z}_2\) coefficients is a polynomial in the Stiefel-Whitney classes.
+
+    We have seen that \(w_1(E)\) detects whether \(E \to M\) is orientable, and that an orientation and an inner product give a principal \(SO(n)\)-bundle of frames. For an oriented bundle, \(w_2(E)\) detects the existence of a further structure called a spin structure. We develop this in the following sections.
+\end{document}
